@@ -1,0 +1,169 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>宽高比组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="./page-shell.css">
+    <link rel="stylesheet" href="../css-components/aspect-ratio.css?v=aspect-bg-1">
+    <style>
+      .aspect-demo {
+        width: 319px;
+        max-width: 100%;
+        margin: 0;
+      }
+
+      .aspect-demo--square {
+        width: 192px;
+      }
+
+      .aspect-demo--portrait {
+        width: 160px;
+      }
+
+    </style>
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+</head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件">
+            <p class="sj-text-sidebar-label">组件</p>
+            <a class="sj-text-sidebar-item" href="./text.html">文字</a>
+            <a class="sj-text-sidebar-item" href="./button.html">按钮</a>
+            <a class="sj-text-sidebar-item" href="./alert.html">警报</a>
+            <a class="sj-text-sidebar-item" href="./alert-dialog.html">警报对话</a>
+            <a class="sj-text-sidebar-item" href="./badge.html">徽章</a>
+            <a class="sj-text-sidebar-item" href="./breadcrumb.html">面包屑</a>
+            <a class="sj-text-sidebar-item is-active" href="./aspect-ratio.html">宽高比</a>
+            <a class="sj-text-sidebar-item" href="./avatar.html">头像</a>
+            <a class="sj-text-sidebar-item" href="./button-group.html">按钮组</a>
+            <a class="sj-text-sidebar-item" href="./calendar.html">日历</a>
+            <a class="sj-text-sidebar-item" href="./card.html">卡片</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">宽高比</h1>
+          <p class="sj-text-page-description">以指定比例展示内容。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">Radix UI</span>
+          <span class="sj-text-content-tab">Base UI</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--default" style="margin-top: 16px;">
+            <div class="component-preview">
+              <div class="aspect-demo">
+                <div class="sj-aspect-ratio" style="--sj-aspect-ratio: 1.7777778;">
+                  <img class="sj-aspect-ratio__image sj-aspect-ratio__image--grayscale" src="https://ui.shadcn.com/_next/image?url=https%3A%2F%2Favatar.vercel.sh%2Fshadcn1&w=640&q=75" alt="Photo">
+                </div>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>import { AspectRatio } from "@/components/ui/aspect-ratio"</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>&lt;AspectRatio ratio={16 / 9}&gt;</code></div>
+              <div class="code-row"><span class="code-number">3</span><code>  &lt;img src="/photo.jpg" alt="Image" /&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="install-title">
+          <h2 id="install-title" class="sj-text-section-title">安装</h2>
+          <div class="install-card" style="margin-top: 16px;">
+            <div class="install-tabs"><span class="install-tab-active">pnpm</span><span>npm</span><span>yarn</span><span>bun</span></div>
+            <code class="command-line">pnpm dlx shadcn@latest add aspect-ratio</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="usage-title">
+          <h2 id="usage-title" class="sj-text-section-title">用法</h2>
+          <div class="usage-card" style="margin-top: 16px;">
+            <code class="command-line">import { AspectRatio } from "@/components/ui/aspect-ratio"</code>
+            <code class="command-line">&lt;AspectRatio ratio={16 / 9}&gt;...&lt;/AspectRatio&gt;</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article>
+              <h3 class="example-title">正方形</h3>
+              <p class="example-description">使用 <code>ratio={1}</code> 创建正方形内容区域。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="aspect-demo aspect-demo--square">
+                    <div class="sj-aspect-ratio sj-aspect-ratio--square">
+                      <img class="sj-aspect-ratio__image sj-aspect-ratio__image--grayscale" src="https://ui.shadcn.com/_next/image?url=https%3A%2F%2Favatar.vercel.sh%2Fshadcn1&w=640&q=75" alt="Photo">
+                    </div>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;AspectRatio ratio={1}&gt;...&lt;/AspectRatio&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">竖图</h3>
+              <p class="example-description">使用 <code>ratio={9 / 16}</code> 创建竖向内容区域。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="aspect-demo aspect-demo--portrait">
+                    <div class="sj-aspect-ratio sj-aspect-ratio--portrait">
+                      <img class="sj-aspect-ratio__image sj-aspect-ratio__image--grayscale" src="https://ui.shadcn.com/_next/image?url=https%3A%2F%2Favatar.vercel.sh%2Fshadcn1&w=640&q=75" alt="Photo">
+                    </div>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;AspectRatio ratio={9 / 16}&gt;...&lt;/AspectRatio&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="rtl-title">
+          <h2 id="rtl-title" class="sj-text-section-title">RTL</h2>
+          <p class="section-copy">宽高比组件只约束尺寸，方向切换时不改变比例。</p>
+          <div class="component-card component-card--rtl" style="margin-top: 16px;">
+            <div class="rtl-header"><span class="rtl-select">方向：RTL</span><span class="sj-text-body">阿拉伯语</span></div>
+            <div class="component-preview" dir="rtl">
+              <div class="aspect-demo">
+                <div class="sj-aspect-ratio" style="--sj-aspect-ratio: 1.7777778;">
+                  <img class="sj-aspect-ratio__image sj-aspect-ratio__image--grayscale" src="https://ui.shadcn.com/_next/image?url=https%3A%2F%2Favatar.vercel.sh%2Fshadcn1&w=640&q=75" alt="Photo">
+                </div>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>&lt;div dir="rtl"&gt;&lt;AspectRatio ratio={16 / 9} /&gt;&lt;/div&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="api-title">
+          <h2 id="api-title" class="sj-text-section-title">API</h2>
+          <table class="api-table" style="margin-top: 16px;">
+            <thead><tr><th>组件</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>AspectRatio</td><td>接收比例并约束内部内容尺寸。</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

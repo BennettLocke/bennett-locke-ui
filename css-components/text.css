@@ -1,0 +1,201 @@
+:root {
+  --sj-font-sans: "PingFang SC", "PingFang TC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sj-font-code: "Geist Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --sj-text-foreground: #18181b;
+  --sj-text-muted: #71717a;
+  --sj-text-disabled: #d4d4d8;
+  --sj-text-active-bg: #f4f4f5;
+  --sj-text-scale: 1;
+}
+
+.sj-text-scope,
+.sj-text-page-title,
+.sj-text-page-description,
+.sj-text-content-tab,
+.sj-text-section-title,
+.sj-text-body,
+.sj-text-example-title,
+.sj-text-example-description,
+.sj-text-button-xs,
+.sj-text-button-sm,
+.sj-text-button-md,
+.sj-text-button-lg,
+.sj-text-sidebar-label,
+.sj-text-sidebar-item,
+.sj-text-code {
+  margin: 0;
+  color: var(--sj-text-foreground);
+  font-family: var(--sj-font-sans);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+.sj-text-scope {
+  font-size: calc(16px * var(--sj-text-scale));
+  line-height: calc(24px * var(--sj-text-scale));
+  font-weight: 400;
+}
+
+.sj-text-page-title {
+  font-size: calc(24px * var(--sj-text-scale));
+  line-height: calc(32px * var(--sj-text-scale));
+  font-weight: 600;
+}
+
+.sj-text-page-description {
+  max-width: 512px;
+  color: var(--sj-text-muted);
+  font-size: calc(12.8px * var(--sj-text-scale));
+  line-height: calc(19.2px * var(--sj-text-scale));
+  font-weight: 400;
+}
+
+.sj-text-content-tab {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 4px 0 2px;
+  color: var(--sj-text-foreground);
+  font-size: calc(16px * var(--sj-text-scale));
+  line-height: calc(24px * var(--sj-text-scale));
+  font-weight: 500;
+}
+
+.sj-text-section-title {
+  font-size: calc(20px * var(--sj-text-scale));
+  line-height: calc(28px * var(--sj-text-scale));
+  font-weight: 500;
+}
+
+.sj-text-body {
+  color: var(--sj-text-foreground);
+  font-size: calc(12.8px * var(--sj-text-scale));
+  line-height: calc(19.2px * var(--sj-text-scale));
+  font-weight: 400;
+}
+
+.sj-text-example-title {
+  color: var(--sj-text-foreground);
+  font-size: calc(14px * var(--sj-text-scale));
+  line-height: calc(20px * var(--sj-text-scale));
+  font-weight: 500;
+}
+
+.sj-text-example-description {
+  color: var(--sj-text-foreground);
+  font-size: calc(14px * var(--sj-text-scale));
+  line-height: calc(20px * var(--sj-text-scale));
+  font-weight: 400;
+}
+
+.sj-text-button-xs {
+  font-size: calc(9.6px * var(--sj-text-scale));
+  line-height: calc(12.8px * var(--sj-text-scale));
+  font-weight: 500;
+}
+
+.sj-text-button-sm {
+  font-size: calc(10.24px * var(--sj-text-scale));
+  line-height: calc(15.36px * var(--sj-text-scale));
+  font-weight: 500;
+}
+
+.sj-text-button-md {
+  font-size: calc(11.2px * var(--sj-text-scale));
+  line-height: calc(16px * var(--sj-text-scale));
+  font-weight: 500;
+}
+
+.sj-text-button-lg {
+  font-size: calc(11.2px * var(--sj-text-scale));
+  line-height: calc(16px * var(--sj-text-scale));
+  font-weight: 500;
+}
+
+.sj-text-sidebar-label {
+  width: 192px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  color: var(--sj-text-muted);
+  font-size: calc(12px * var(--sj-text-scale));
+  line-height: calc(16px * var(--sj-text-scale));
+  font-weight: 500;
+}
+
+.sj-text-sidebar-item {
+  width: fit-content;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--sj-text-foreground);
+  font-size: calc(12.8px * var(--sj-text-scale));
+  line-height: calc(18.2857px * var(--sj-text-scale));
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sj-text-sidebar-item.is-active {
+  background: var(--sj-text-active-bg);
+}
+
+.sj-text-sidebar-item.is-disabled {
+  color: var(--sj-text-disabled);
+  pointer-events: none;
+}
+
+.sj-text-code {
+  display: block;
+  font-family: var(--sj-font-code);
+  color: var(--sj-text-foreground);
+  font-size: calc(14px * var(--sj-text-scale));
+  line-height: calc(21px * var(--sj-text-scale));
+  font-weight: 400;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+.sj-text-responsive-row {
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.sj-text-responsive-stack {
+  max-width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sj-text-no-shrink {
+  flex: 0 0 auto;
+}
+
+.sj-text-fluid {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sj-text-scale-sm {
+  --sj-text-scale: 0.9;
+}
+
+.sj-text-scale-base {
+  --sj-text-scale: 1;
+}
+
+.sj-text-scale-lg {
+  --sj-text-scale: 1.1;
+}

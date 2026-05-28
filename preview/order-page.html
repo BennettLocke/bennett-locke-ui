@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>订单页组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="../css-components/order-card.css">
+    <link rel="stylesheet" href="../css-components/order-page.css">
+    <link rel="stylesheet" href="./page-shell.css">
+    <style>
+      .order-demo-row {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 390px));
+        gap: 24px;
+        align-items: start;
+        justify-content: center;
+      }
+
+      .order-demo-phone {
+        width: 390px;
+        max-width: 100%;
+        overflow: hidden;
+        border: 1px solid #e4e4e7;
+        border-radius: 28px;
+        background: #ffffff;
+        box-shadow: 0 18px 60px rgba(24, 24, 27, 0.12);
+      }
+
+      .order-demo-phone .sj-order-page {
+        width: 100%;
+      }
+
+      .order-demo-phone .sj-order-page__body {
+        max-height: 700px;
+      }
+
+      .order-demo-compact .sj-order-page {
+        min-height: 520px;
+      }
+
+      .order-demo-compact .sj-order-page__body {
+        max-height: 414px;
+      }
+
+      @media (max-width: 980px) {
+        .order-demo-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件">
+            <p class="sj-text-sidebar-label">组件</p>
+            <a class="sj-text-sidebar-item" href="./text.html">文字</a>
+            <a class="sj-text-sidebar-item" href="./button.html">按钮</a>
+            <a class="sj-text-sidebar-item" href="./input.html">输入框</a>
+            <a class="sj-text-sidebar-item" href="./category-product-card.html">分类商品卡片</a>
+            <a class="sj-text-sidebar-item" href="./search-page.html">搜索页</a>
+            <a class="sj-text-sidebar-item is-active" href="./order-page.html">订单页</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">订单页</h1>
+          <p class="sj-text-page-description">用于生产部查看制作和配送进度。卡片只保留客户名称、商品名称、商品颜色、订单数量、是否丝印、下单时间，并突出设计稿。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">业务组件</span>
+          <span class="sj-text-content-tab">uni-app</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--tall" style="width: 100%; margin-top: 16px;">
+            <div class="component-preview" style="align-items: flex-start;">
+              <div class="order-demo-row">
+                <div class="order-demo-phone">
+                  <section class="sj-order-page" aria-label="客户查询态">
+                    <div class="sj-order-page__nav">
+                      <label class="sj-order-page__search">
+                        <span class="sj-order-page__search-icon"></span>
+                        <input class="sj-order-page__input" placeholder="搜索订单号、客户名称、商品名称">
+                      </label>
+                    </div>
+                    <div class="sj-order-page__body">
+                      <div class="sj-order-page__tabs">
+                        <div class="sj-order-page__tab is-active"><span class="sj-order-page__tab-icon sj-order-page__tab-icon--all"></span><span class="sj-order-page__tab-text">全部</span><span class="sj-order-page__tab-indicator"></span></div>
+                        <div class="sj-order-page__tab"><span class="sj-order-page__tab-icon sj-order-page__tab-icon--make"></span><span class="sj-order-page__tab-text">待制作</span></div>
+                        <div class="sj-order-page__tab"><span class="sj-order-page__tab-icon sj-order-page__tab-icon--delivery"></span><span class="sj-order-page__tab-text">待配送</span></div>
+                        <div class="sj-order-page__tab"><span class="sj-order-page__tab-icon sj-order-page__tab-icon--done"></span><span class="sj-order-page__tab-text">已完成</span></div>
+                      </div>
+                      <div class="sj-order-page__panel">
+                        <div class="sj-order-page__notice">
+                          <span class="sj-order-page__notice-icon">i</span>
+                          <span class="sj-order-page__notice-title">订单查询</span>
+                          <span class="sj-order-page__notice-description">未登录或客户角色不会默认展示订单，需要先搜索订单号、客户名称或商品名称。</span>
+                        </div>
+                        <div class="sj-order-page__empty">
+                          <div class="sj-order-page__empty-inner">
+                            <div class="sj-order-page__empty-mark">?</div>
+                            <span class="sj-order-page__empty-title">请输入订单号、客户名称或商品名称</span>
+                            <span class="sj-order-page__empty-text">查询后可以查看生产进度，但不能修改。</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="order-demo-phone">
+                  <section class="sj-order-page" aria-label="员工列表态">
+                    <div class="sj-order-page__nav">
+                      <label class="sj-order-page__search">
+                        <span class="sj-order-page__search-icon"></span>
+                        <input class="sj-order-page__input" value="齐唯茶业">
+                      </label>
+                    </div>
+                    <div class="sj-order-page__body">
+                      <div class="sj-order-page__tabs">
+                        <div class="sj-order-page__tab is-active"><span class="sj-order-page__tab-icon sj-order-page__tab-icon--all"></span><span class="sj-order-page__tab-text">全部</span><span class="sj-order-page__tab-indicator"></span></div>
+                        <div class="sj-order-page__tab"><span class="sj-order-page__tab-icon sj-order-page__tab-icon--make"></span><span class="sj-order-page__tab-text">待制作</span></div>
+                        <div class="sj-order-page__tab"><span class="sj-order-page__tab-icon sj-order-page__tab-icon--delivery"></span><span class="sj-order-page__tab-text">待配送</span></div>
+                        <div class="sj-order-page__tab"><span class="sj-order-page__tab-icon sj-order-page__tab-icon--done"></span><span class="sj-order-page__tab-text">已完成</span></div>
+                      </div>
+                      <div class="sj-order-page__panel">
+                        <div class="sj-order-page__notice">
+                          <span class="sj-order-page__notice-icon">i</span>
+                          <span class="sj-order-page__notice-title">生产部订单</span>
+                          <span class="sj-order-page__notice-description">生产部默认展示需要制作和配送的订单，可查看设计稿并更新制作、配送状态。</span>
+                          <button class="sj-order-page__notice-action">刷新</button>
+                        </div>
+                        <div class="sj-order-page__summary">
+                          <h3 class="sj-order-page__title">订单</h3>
+                          <span class="sj-order-page__count">18 条订单</span>
+                        </div>
+                        <div class="sj-order-page__list">
+                          <article class="sj-order-card">
+                            <div class="sj-order-card__top">
+                              <div class="sj-order-card__badges">
+                                <span class="sj-order-card__badge sj-order-card__badge--code">WF20260525001</span>
+                                <span class="sj-order-card__status is-warning">已下单</span>
+                                <span class="sj-order-card__priority">加急</span>
+                              </div>
+                              <span class="sj-order-card__time">05-25 10:18</span>
+                            </div>
+                            <div class="sj-order-card__design">
+                              <img class="sj-order-card__design-image" src="https://img.513sjbz.com/order/20260524/5326b828.jpg" alt="设计稿">
+                              <span class="sj-order-card__design-caption">设计稿</span>
+                            </div>
+                            <div class="sj-order-card__field-grid">
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">客户名称</span><span class="sj-order-card__value">齐唯茶业</span></div>
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">商品名称</span><span class="sj-order-card__value">【锦程】半斤礼盒</span></div>
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">商品颜色</span><span class="sj-order-card__value">红色 / 黄色</span></div>
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">订单数量</span><span class="sj-order-card__value">120 套</span></div>
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">是否丝印</span><span class="sj-order-card__value">是</span></div>
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">下单时间</span><span class="sj-order-card__value">2026-05-25</span></div>
+                            </div>
+                            <div class="sj-order-card__flow">
+                              <span class="sj-order-card__flow-step is-active is-current"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">已下单</span></span>
+                              <span class="sj-order-card__flow-step"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">待制作</span></span>
+                              <span class="sj-order-card__flow-step"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">制作完成</span></span>
+                              <span class="sj-order-card__flow-step"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">待配送</span></span>
+                              <span class="sj-order-card__flow-step"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">已完成</span></span>
+                            </div>
+                            <p class="sj-order-card__remark">备注：设计稿确认后即可开始制作。</p>
+                            <div class="sj-order-card__actions">
+                              <button class="sj-order-card__action sj-order-card__action--primary">查看设计稿</button>
+                              <button class="sj-order-card__action">制作完成</button>
+                              <button class="sj-order-card__action">配送完成</button>
+                              <button class="sj-order-card__action sj-order-card__action--ghost">编辑</button>
+                            </div>
+                          </article>
+
+                          <article class="sj-order-card">
+                            <div class="sj-order-card__top">
+                              <div class="sj-order-card__badges">
+                                <span class="sj-order-card__badge sj-order-card__badge--code">WF20260524016</span>
+                                <span class="sj-order-card__status is-warning">待配送</span>
+                              </div>
+                              <span class="sj-order-card__time">05-24 16:42</span>
+                            </div>
+                            <div class="sj-order-card__design">
+                              <span class="sj-order-card__design-placeholder">暂无设计稿</span>
+                              <span class="sj-order-card__design-caption">设计稿</span>
+                            </div>
+                            <div class="sj-order-card__field-grid">
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">客户名称</span><span class="sj-order-card__value">岩上茶空间</span></div>
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">商品名称</span><span class="sj-order-card__value">【赤壁】3小盒</span></div>
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">商品颜色</span><span class="sj-order-card__value">黑色</span></div>
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">订单数量</span><span class="sj-order-card__value">80 套</span></div>
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">是否丝印</span><span class="sj-order-card__value">否</span></div>
+                              <div class="sj-order-card__field"><span class="sj-order-card__label">下单时间</span><span class="sj-order-card__value">2026-05-24</span></div>
+                            </div>
+                            <div class="sj-order-card__flow">
+                              <span class="sj-order-card__flow-step is-active"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">已下单</span></span>
+                              <span class="sj-order-card__flow-step is-active"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">待制作</span></span>
+                              <span class="sj-order-card__flow-step is-active"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">制作完成</span></span>
+                              <span class="sj-order-card__flow-step is-active is-current"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">待配送</span></span>
+                              <span class="sj-order-card__flow-step"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">已完成</span></span>
+                            </div>
+                            <div class="sj-order-card__actions">
+                              <button class="sj-order-card__action sj-order-card__action--primary">查看设计稿</button>
+                              <button class="sj-order-card__action">制作完成</button>
+                              <button class="sj-order-card__action">配送完成</button>
+                              <button class="sj-order-card__action sj-order-card__action--ghost">编辑</button>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>&lt;link rel="stylesheet" href="../css-components/order-card.css"&gt;</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>&lt;sj-order-page :orders="orders" role="employee" /&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="states-title">
+          <h2 id="states-title" class="sj-text-section-title">状态</h2>
+          <div class="example-stack">
+            <article>
+              <h3 class="example-title">空态</h3>
+              <p class="example-description">搜索后没有命中订单时展示，保持页面留白和提示信息。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="order-demo-phone order-demo-compact">
+                    <section class="sj-order-page" aria-label="空态">
+                      <div class="sj-order-page__nav">
+                        <label class="sj-order-page__search">
+                          <span class="sj-order-page__search-icon"></span>
+                          <input class="sj-order-page__input" value="不存在的订单">
+                        </label>
+                      </div>
+                      <div class="sj-order-page__body">
+                        <div class="sj-order-page__empty">
+                          <div class="sj-order-page__empty-inner">
+                            <div class="sj-order-page__empty-mark">0</div>
+                            <span class="sj-order-page__empty-title">没有找到相关订单</span>
+                            <span class="sj-order-page__empty-text">换个订单号、客户名称或商品名称再试试</span>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;sj-order-page :searched="true" :orders="[]" /&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">加载态</h3>
+              <p class="example-description">列表加载时使用骨架，不让订单卡片位置突然跳动。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="order-demo-phone order-demo-compact">
+                    <section class="sj-order-page" aria-label="加载态">
+                      <div class="sj-order-page__nav">
+                        <label class="sj-order-page__search">
+                          <span class="sj-order-page__search-icon"></span>
+                          <input class="sj-order-page__input" placeholder="搜索订单号、客户名称、商品名称">
+                        </label>
+                      </div>
+                      <div class="sj-order-page__body">
+                        <div class="sj-order-page__skeleton">
+                          <div class="sj-order-page__skeleton-card"></div>
+                          <div class="sj-order-page__skeleton-card"></div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;sj-order-page loading /&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

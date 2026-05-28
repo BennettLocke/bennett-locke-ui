@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>标签组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="../css-components/input.css?v=scale-80">
+    <link rel="stylesheet" href="../css-components/label.css?v=scale-80">
+    <link rel="stylesheet" href="./page-shell.css?v=five-components-2">
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件"></nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">标签</h1>
+          <p class="sj-text-page-description">用于为表单控件提供可访问的文字标签。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">Radix UI</span>
+          <span class="sj-text-content-tab">Base UI</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--default" style="margin-top: 16px;">
+            <div class="component-preview">
+              <div style="width: 240px; max-width: 100%; display: grid; gap: 8px;">
+                <label class="sj-label" for="label-email">邮箱</label>
+                <input id="label-email" class="sj-input" placeholder="name@example.com">
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>&lt;label class="sj-label" for="email"&gt;邮箱&lt;/label&gt;</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>&lt;input id="email" class="sj-input" /&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article>
+              <h3 class="example-title">禁用</h3>
+              <p class="example-description">禁用状态下标签和控件一起降低透明度。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <label class="sj-label is-disabled"><input class="sj-input" disabled style="width: 18px; height: 18px; padding: 0;"> 启用通知</label>
+                </div>
+                <div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;label class="sj-label is-disabled"&gt;启用通知&lt;/label&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="uni-title">
+          <h2 id="uni-title" class="sj-text-section-title">uni-app 用法</h2>
+          <div class="usage-card" style="margin-top: 16px;">
+            <code class="command-line">&lt;sj-label text="邮箱" for="email" /&gt;</code>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

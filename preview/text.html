@@ -1,0 +1,551 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>文字组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <style>
+      :root {
+        --page-border: #e4e4e7;
+        --page-soft: #fafafa;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: var(--sj-text-foreground);
+        font-family: var(--sj-font-sans);
+        letter-spacing: 0;
+        text-size-adjust: 100%;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 224px minmax(0, 1fr);
+      }
+
+      .sidebar {
+        height: 100vh;
+        overflow: auto;
+        border-right: 1px solid var(--page-border);
+      }
+
+      .sidebar-inner {
+        width: 192px;
+        margin: 0 auto;
+        padding: 44px 0;
+      }
+
+      .sidebar-group {
+        display: grid;
+        justify-items: start;
+        gap: 2px;
+      }
+
+      .content {
+        width: min(784px, calc(100vw - 304px));
+        min-width: 0;
+        padding: 96px 0 120px;
+        margin-left: 48px;
+      }
+
+      .header {
+        display: grid;
+        gap: 8px;
+      }
+
+      .tabs {
+        height: 54px;
+        display: flex;
+        align-items: end;
+        gap: 32px;
+        margin-top: 28px;
+        border-bottom: 1px solid var(--page-border);
+      }
+
+      .tab-active {
+        position: relative;
+      }
+
+      .tab-active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: #18181b;
+      }
+
+      .section {
+        padding-top: 48px;
+      }
+
+      .section + .section {
+        padding-top: 64px;
+      }
+
+      .example-stack {
+        display: grid;
+        gap: 48px;
+        margin-top: 24px;
+      }
+
+      .example-title {
+        margin: 0;
+        color: #18181b;
+        font-size: 18px;
+        line-height: 28px;
+        font-weight: 500;
+      }
+
+      .example-description {
+        margin: 4px 0 0;
+        color: #71717a;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+      }
+
+      .component-card {
+        width: 640px;
+        max-width: 100%;
+        min-width: 0;
+        height: 393px;
+        display: grid;
+        grid-template-rows: 288px 104px;
+        overflow: hidden;
+        border: 1px solid var(--page-border);
+        border-radius: 14px;
+      }
+
+      .component-preview {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        background: #ffffff;
+      }
+
+      .component-code {
+        position: relative;
+        min-width: 0;
+        display: grid;
+        align-content: start;
+        gap: 8px;
+        padding: 18px 32px;
+        border-top: 1px solid var(--page-border);
+        background: linear-gradient(#fafafa, #ffffff);
+        color: #a1a1aa;
+      }
+
+      .component-code::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.84) 72%);
+        pointer-events: none;
+      }
+
+      .code-row {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+        font-family: var(--sj-font-code);
+        font-size: 14px;
+        line-height: 21px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      .code-number {
+        color: #a1a1aa;
+        text-align: right;
+      }
+
+      .code-row code {
+        overflow: hidden;
+        color: #a1a1aa;
+        text-overflow: ellipsis;
+      }
+
+      .view-code {
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .type-demo {
+        width: 448px;
+        max-width: 100%;
+        display: grid;
+        gap: 14px;
+      }
+
+      .type-line {
+        display: grid;
+        gap: 4px;
+      }
+
+      .type-label {
+        color: #71717a;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+      }
+
+      .spec-card {
+        width: 640px;
+        max-width: 100%;
+        display: grid;
+        gap: 16px;
+        padding: 24px;
+        border: 1px solid var(--page-border);
+        border-radius: 14px;
+        background: #ffffff;
+      }
+
+      .type-spec-grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .type-spec-row {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 176px minmax(0, 1fr);
+        align-items: baseline;
+        gap: 20px;
+      }
+
+      .type-spec-name {
+        color: #71717a;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .type-color-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .type-color-chip {
+        width: 132px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .type-swatch {
+        width: 100%;
+        height: 32px;
+        border: 1px solid var(--page-border);
+        border-radius: 8px;
+      }
+
+      .type-scale-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .type-scale-cell {
+        min-width: 0;
+        display: grid;
+        gap: 8px;
+        padding: 14px;
+        border: 1px solid var(--page-border);
+        border-radius: 10px;
+      }
+
+      .rule-list {
+        margin: 0;
+        padding-left: 18px;
+        color: #71717a;
+        font-size: 14px;
+        line-height: 22px;
+      }
+
+      .inline-code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: #f4f4f5;
+        color: #18181b;
+        font-family: var(--sj-font-code);
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .page {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          display: none;
+        }
+
+        .content {
+          width: auto;
+          margin: 0;
+          padding: 40px 24px 80px;
+        }
+
+        .component-card {
+          height: auto;
+          grid-template-rows: auto;
+        }
+
+        .component-preview {
+          min-height: 288px;
+        }
+
+        .type-spec-row,
+        .type-scale-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+</head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件">
+            <p class="sj-text-sidebar-label">组件</p>
+            <a class="sj-text-sidebar-item is-active" href="./text.html">文字</a>
+            <a class="sj-text-sidebar-item" href="./button.html">按钮</a>
+            <a class="sj-text-sidebar-item" href="./alert.html">警报</a>
+            <a class="sj-text-sidebar-item" href="./alert-dialog.html">警报对话</a>
+            <a class="sj-text-sidebar-item" href="./badge.html">徽章</a>
+            <a class="sj-text-sidebar-item" href="./breadcrumb.html">面包屑</a>
+            <a class="sj-text-sidebar-item" href="./aspect-ratio.html">宽高比</a>
+            <a class="sj-text-sidebar-item" href="./avatar.html">头像</a>
+            <a class="sj-text-sidebar-item" href="./button-group.html">按钮组</a>
+            <a class="sj-text-sidebar-item" href="./calendar.html">日历</a>
+            <a class="sj-text-sidebar-item" href="./card.html">卡片</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">文字</h1>
+          <p class="sj-text-page-description">统一组件库里的页面标题、说明文字、内容标签、正文、示例文字、按钮文字、侧边导航和代码文字。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">Radix UI</span>
+          <span class="sj-text-content-tab">Base UI</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card" style="margin-top: 16px;">
+            <div class="component-preview">
+              <div class="type-demo">
+                <div class="type-line">
+                  <span class="type-label">页面标题 24 / 32 / 600</span>
+                  <strong class="sj-text-page-title">组件标题</strong>
+                </div>
+                <div class="type-line">
+                  <span class="type-label">页面说明 12.8 / 19.2 / 400 / #71717a</span>
+                  <span class="sj-text-page-description">用于和官网说明文字保持一致的中文灰色文本。</span>
+                </div>
+                <div class="type-line">
+                  <span class="type-label">正文 12.8 / 19.2 / 400</span>
+                  <span class="sj-text-body">组件内部正文按固定比例缩放，不跟随视口随意变化。</span>
+                </div>
+                <div class="type-line">
+                  <span class="type-label">按钮文字 11.2 / 16 / 500</span>
+                  <span class="sj-text-button-md">中按钮文字</span>
+                </div>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>&lt;h1 class="sj-text-page-title"&gt;组件标题&lt;/h1&gt;</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>&lt;p class="sj-text-page-description"&gt;说明文字&lt;/p&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article data-text-example="title-body">
+              <h3 class="example-title">标题与正文</h3>
+              <p class="example-description">页面标题、说明、分区标题、正文都来自文字组件本体。</p>
+              <div class="spec-card" style="margin-top: 16px;">
+                <div class="type-spec-grid">
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">页面标题</span>
+                    <span class="sj-text-page-title">组件标题</span>
+                  </div>
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">页面说明</span>
+                    <span class="sj-text-page-description">用于描述组件用途的灰色说明文字。</span>
+                  </div>
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">内容标签</span>
+                    <span class="sj-text-content-tab">Radix UI</span>
+                  </div>
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">分区标题</span>
+                    <span class="sj-text-section-title">安装</span>
+                  </div>
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">正文</span>
+                    <span class="sj-text-body">正文用于组件内容、列表说明和常规阅读文本。</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article data-text-example="example-text">
+              <h3 class="example-title">示例文字</h3>
+              <p class="example-description">组件内部示例标题和说明文字。</p>
+              <div class="spec-card" style="margin-top: 16px;">
+                <div class="type-spec-grid">
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">示例标题</span>
+                    <span class="sj-text-example-title">付款成功</span>
+                  </div>
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">示例说明</span>
+                    <span class="sj-text-example-description">你的付款已经处理完成，收据已发送到邮箱地址。</span>
+                  </div>
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">代码文字</span>
+                    <code class="sj-text-code">pnpm dlx shadcn@latest add button</code>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article data-text-example="button-text">
+              <h3 class="example-title">按钮文字</h3>
+              <p class="example-description">按钮组件必须继承这些文字规格。</p>
+              <div class="spec-card" style="margin-top: 16px;">
+                <div class="type-spec-grid">
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">超小 9.6 / 12.8 / 500</span>
+                    <span class="sj-text-button-xs">超小按钮文字</span>
+                  </div>
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">小 10.24 / 15.36 / 500</span>
+                    <span class="sj-text-button-sm">小按钮文字</span>
+                  </div>
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">中 11.2 / 16 / 500</span>
+                    <span class="sj-text-button-md">中按钮文字</span>
+                  </div>
+                  <div class="type-spec-row">
+                    <span class="type-spec-name">大 11.2 / 16 / 500</span>
+                    <span class="sj-text-button-lg">大按钮文字</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article data-text-example="sidebar-text">
+              <h3 class="example-title">侧边导航文字</h3>
+              <p class="example-description">侧边导航项使用 12.8px，分组标题使用 12px。</p>
+              <div class="spec-card" style="margin-top: 16px;">
+                <div class="sidebar-group" style="width:192px;">
+                  <p class="sj-text-sidebar-label">组件</p>
+                  <span class="sj-text-sidebar-item is-active">文字</span>
+                  <span class="sj-text-sidebar-item">按钮</span>
+                  <span class="sj-text-sidebar-item is-disabled">禁用项</span>
+                </div>
+              </div>
+            </article>
+
+            <article data-text-example="colors">
+              <h3 class="example-title">颜色</h3>
+              <p class="example-description">文字组件统一定义前景、说明、禁用和选中背景。</p>
+              <div class="spec-card" style="margin-top: 16px;">
+                <div class="type-color-row">
+                  <div class="type-color-chip">
+                    <span class="type-swatch" style="background:#18181b;"></span>
+                    <span class="type-label">前景 #18181b</span>
+                  </div>
+                  <div class="type-color-chip">
+                    <span class="type-swatch" style="background:#71717a;"></span>
+                    <span class="type-label">说明 #71717a</span>
+                  </div>
+                  <div class="type-color-chip">
+                    <span class="type-swatch" style="background:#d4d4d8;"></span>
+                    <span class="type-label">禁用 #d4d4d8</span>
+                  </div>
+                  <div class="type-color-chip">
+                    <span class="type-swatch" style="background:#f4f4f5;"></span>
+                    <span class="type-label">选中背景 #f4f4f5</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article data-text-example="scale">
+              <h3 class="example-title">比例缩放</h3>
+              <p class="example-description">字体不跟随视口乱变，只通过组件级比例变量整体缩放。</p>
+              <div class="spec-card" style="margin-top: 16px;">
+                <div class="type-scale-row">
+                  <div class="type-scale-cell sj-text-scale-sm">
+                    <span class="type-label">0.9</span>
+                    <span class="sj-text-body">较紧凑文字</span>
+                  </div>
+                  <div class="type-scale-cell sj-text-scale-base">
+                    <span class="type-label">1</span>
+                    <span class="sj-text-body">标准文字</span>
+                  </div>
+                  <div class="type-scale-cell sj-text-scale-lg">
+                    <span class="type-label">1.1</span>
+                    <span class="sj-text-body">较大文字</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article data-text-example="responsive">
+              <h3 class="example-title">响应规则</h3>
+              <p class="example-description">组件尺寸和文字关系必须稳定。</p>
+              <div class="spec-card" style="margin-top: 16px;">
+                <ul class="rule-list">
+                  <li>基础字号固定为官网对应尺寸，不用视口宽度自动缩放。</li>
+                  <li>容器变窄时允许换行，文字不溢出按钮、卡片和侧边栏。</li>
+                  <li>需要整体变大或变小时，只改 <span class="inline-code">--sj-text-scale</span>。</li>
+                  <li>其他组件的字号必须引用文字组件规范，不能各自乱写。</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="uni-title">
+          <h2 id="uni-title" class="sj-text-section-title">uni-app 用法</h2>
+          <div class="spec-card" style="margin-top: 24px;">
+            <code class="sj-text-code">&lt;sj-text type="page-title" text="组件标题" /&gt;</code>
+            <code class="sj-text-code">&lt;sj-text type="page-description" text="说明文字" /&gt;</code>
+            <code class="sj-text-code">&lt;sj-text type="button-md" text="按钮文字" /&gt;</code>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

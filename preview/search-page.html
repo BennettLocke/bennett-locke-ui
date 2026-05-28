@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>搜索页组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="../css-components/category-product-card.css">
+    <link rel="stylesheet" href="../css-components/search-page.css">
+    <link rel="stylesheet" href="./page-shell.css">
+    <style>
+      .search-demo-row {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 390px));
+        gap: 24px;
+        align-items: start;
+        justify-content: center;
+      }
+
+      .search-demo-phone {
+        width: 390px;
+        max-width: 100%;
+        overflow: hidden;
+        border: 1px solid #e4e4e7;
+        border-radius: 28px;
+        background: #ffffff;
+        box-shadow: 0 18px 60px rgba(24, 24, 27, 0.12);
+      }
+
+      .search-demo-phone .sj-search-page {
+        width: 100%;
+      }
+
+      .search-demo-compact {
+        width: 390px;
+        max-width: 100%;
+      }
+
+      .search-demo-compact .sj-search-page {
+        min-height: 520px;
+      }
+
+      .search-demo-compact .sj-search-page__nav {
+        padding-top: 24px;
+      }
+
+      .search-demo-compact .sj-search-page__body {
+        max-height: 432px;
+      }
+
+      @media (max-width: 980px) {
+        .search-demo-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件">
+            <p class="sj-text-sidebar-label">组件</p>
+            <a class="sj-text-sidebar-item" href="./text.html">文字</a>
+            <a class="sj-text-sidebar-item" href="./button.html">按钮</a>
+            <a class="sj-text-sidebar-item" href="./input.html">输入框</a>
+            <a class="sj-text-sidebar-item" href="./category-product-card.html">分类商品卡片</a>
+            <a class="sj-text-sidebar-item is-active" href="./search-page.html">搜索页</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">搜索页</h1>
+          <p class="sj-text-page-description">用于商城小程序的产品搜索。顶部保持微信胶囊式搜索框，默认态展示历史和热门词，结果态使用分类商品卡片。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">业务组件</span>
+          <span class="sj-text-content-tab">uni-app</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--tall" style="width: 100%; margin-top: 16px;">
+            <div class="component-preview" style="align-items: flex-start;">
+              <div class="search-demo-row">
+                <div class="search-demo-phone">
+                  <section class="sj-search-page" aria-label="搜索默认态">
+                    <div class="sj-search-page__nav">
+                      <button class="sj-search-page__back" aria-label="返回">
+                        <span class="sj-search-page__back-icon"></span>
+                      </button>
+                      <label class="sj-search-page__search">
+                        <span class="sj-search-page__search-icon"></span>
+                        <input class="sj-search-page__input" placeholder="搜索产品编号、名称、规格">
+                      </label>
+                    </div>
+                    <div class="sj-search-page__body">
+                      <div class="sj-search-page__panel">
+                        <div class="sj-search-page__section">
+                          <div class="sj-search-page__section-head">
+                            <h3 class="sj-search-page__title">最近搜索</h3>
+                            <button class="sj-search-page__clear">清空</button>
+                          </div>
+                          <div class="sj-search-page__chips">
+                            <button class="sj-search-page__chip">二三两礼盒</button>
+                            <button class="sj-search-page__chip">红茶泡袋</button>
+                            <button class="sj-search-page__chip">SJ1212</button>
+                          </div>
+                        </div>
+
+                        <div class="sj-search-page__section">
+                          <div class="sj-search-page__section-head">
+                            <h3 class="sj-search-page__title">热门搜索</h3>
+                          </div>
+                          <div class="sj-search-page__chips">
+                            <button class="sj-search-page__chip sj-search-page__chip--active">半斤礼盒</button>
+                            <button class="sj-search-page__chip">三两礼盒</button>
+                            <button class="sj-search-page__chip">肉桂泡袋</button>
+                            <button class="sj-search-page__chip">一两礼盒</button>
+                            <button class="sj-search-page__chip">PVC礼盒</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="search-demo-phone">
+                  <section class="sj-search-page" aria-label="搜索结果态">
+                    <div class="sj-search-page__nav">
+                      <button class="sj-search-page__back" aria-label="返回">
+                        <span class="sj-search-page__back-icon"></span>
+                      </button>
+                      <label class="sj-search-page__search">
+                        <span class="sj-search-page__search-icon"></span>
+                        <input class="sj-search-page__input" value="半斤礼盒" aria-label="搜索关键词">
+                      </label>
+                    </div>
+                    <div class="sj-search-page__body">
+                      <div class="sj-search-page__panel">
+                        <div class="sj-search-page__result-head">
+                          <h3 class="sj-search-page__result-title">搜索结果</h3>
+                          <span class="sj-search-page__result-count">36 款产品</span>
+                        </div>
+                        <div class="sj-search-page__sort">
+                          <button class="sj-search-page__sort-item is-active">综合</button>
+                          <button class="sj-search-page__sort-item">最新</button>
+                          <button class="sj-search-page__sort-item">价格</button>
+                        </div>
+                        <div class="sj-search-page__grid">
+                          <article class="sj-category-product-card sj-category-product-card--compact">
+                            <div class="sj-category-product-card__media">
+                              <img class="sj-category-product-card__image" src="https://img.513sjbz.com/order/20260524/5326b828.jpg" alt="半斤礼盒">
+                              <div class="sj-category-product-card__swatches">
+                                <span class="sj-category-product-card__swatch" style="background:#e95d2f"></span>
+                                <span class="sj-category-product-card__swatch" style="background:#f3b63f"></span>
+                                <span class="sj-category-product-card__swatch sj-category-product-card__swatch--light" style="background:#f7f2e8"></span>
+                                <span class="sj-category-product-card__swatch" style="background:#c93636"></span>
+                                <span class="sj-category-product-card__swatch" style="background:#24476d"></span>
+                              </div>
+                            </div>
+                            <div class="sj-category-product-card__body">
+                              <div class="sj-category-product-card__badges">
+                                <span class="sj-category-product-card__badge sj-category-product-card__badge--code">SJ1132</span>
+                                <span class="sj-category-product-card__badge sj-category-product-card__badge--option">5色可选</span>
+                                <span class="sj-category-product-card__badge sj-category-product-card__badge--model">3D视图</span>
+                              </div>
+                              <h3 class="sj-category-product-card__title sj-category-product-card__title--bracket">【颜序】半斤</h3>
+                              <div class="sj-category-product-card__meta">
+                                <span class="sj-category-product-card__detail sj-category-product-card__detail--pack">件规：16套/件</span>
+                                <span class="sj-category-product-card__price">¥27</span>
+                              </div>
+                            </div>
+                          </article>
+
+                          <article class="sj-category-product-card sj-category-product-card--compact">
+                            <div class="sj-category-product-card__media">
+                              <img class="sj-category-product-card__image" src="https://img.513sjbz.com/order/20260523/10c1f2fd.jpg" alt="锦程半斤">
+                              <div class="sj-category-product-card__swatches">
+                                <span class="sj-category-product-card__swatch" style="background:#c92f2f"></span>
+                                <span class="sj-category-product-card__swatch" style="background:#24476d"></span>
+                                <span class="sj-category-product-card__swatch" style="background:#18181b"></span>
+                              </div>
+                            </div>
+                            <div class="sj-category-product-card__body">
+                              <div class="sj-category-product-card__badges">
+                                <span class="sj-category-product-card__badge sj-category-product-card__badge--code">SJ1128</span>
+                                <span class="sj-category-product-card__badge sj-category-product-card__badge--option">3色可选</span>
+                              </div>
+                              <h3 class="sj-category-product-card__title sj-category-product-card__title--bracket">【锦程】半斤</h3>
+                              <div class="sj-category-product-card__meta">
+                                <span class="sj-category-product-card__detail sj-category-product-card__detail--pack">件规：12套/件</span>
+                                <span class="sj-category-product-card__price">¥29</span>
+                              </div>
+                            </div>
+                          </article>
+
+                          <article class="sj-category-product-card sj-category-product-card--compact">
+                            <div class="sj-category-product-card__media">
+                              <div class="sj-category-product-card__placeholder">暂无图片</div>
+                            </div>
+                            <div class="sj-category-product-card__body">
+                              <div class="sj-category-product-card__badges">
+                                <span class="sj-category-product-card__badge sj-category-product-card__badge--code">SJ1121</span>
+                              </div>
+                              <h3 class="sj-category-product-card__title sj-category-product-card__title--bracket">【茶礼】半斤</h3>
+                              <div class="sj-category-product-card__meta">
+                                <span class="sj-category-product-card__detail sj-category-product-card__detail--pack">件规：20套/件</span>
+                                <span class="sj-category-product-card__price">¥15</span>
+                              </div>
+                            </div>
+                          </article>
+
+                          <article class="sj-category-product-card sj-category-product-card--compact">
+                            <div class="sj-category-product-card__media">
+                              <img class="sj-category-product-card__image" src="https://img.513sjbz.com/order/20260523/2a7382bb.jpg" alt="见喜半斤">
+                              <div class="sj-category-product-card__swatches">
+                                <span class="sj-category-product-card__swatch" style="background:#e95d2f"></span>
+                                <span class="sj-category-product-card__swatch" style="background:#c92f2f"></span>
+                              </div>
+                            </div>
+                            <div class="sj-category-product-card__body">
+                              <div class="sj-category-product-card__badges">
+                                <span class="sj-category-product-card__badge sj-category-product-card__badge--code">SJ1123</span>
+                                <span class="sj-category-product-card__badge sj-category-product-card__badge--option">2色可选</span>
+                              </div>
+                              <h3 class="sj-category-product-card__title sj-category-product-card__title--bracket">【见喜】半斤</h3>
+                              <div class="sj-category-product-card__meta">
+                                <span class="sj-category-product-card__detail sj-category-product-card__detail--pack">件规：20套/件</span>
+                                <span class="sj-category-product-card__price">¥23</span>
+                              </div>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>&lt;section class="sj-search-page"&gt;...&lt;/section&gt;</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>&lt;sj-search-page :products="products" searched /&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article>
+              <h3 class="example-title">空态</h3>
+              <p class="example-description">搜索不到结果时保留产品语境，不出现跳转或多余操作。</p>
+              <div class="component-card component-card--tall" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="search-demo-compact">
+                    <section class="sj-search-page" aria-label="搜索空态">
+                      <div class="sj-search-page__nav">
+                        <button class="sj-search-page__back" aria-label="返回">
+                          <span class="sj-search-page__back-icon"></span>
+                        </button>
+                        <label class="sj-search-page__search">
+                          <span class="sj-search-page__search-icon"></span>
+                          <input class="sj-search-page__input" value="不存在的产品" aria-label="搜索关键词">
+                        </label>
+                      </div>
+                      <div class="sj-search-page__body">
+                        <div class="sj-search-page__empty">
+                          <div class="sj-search-page__empty-inner">
+                            <div class="sj-search-page__empty-mark">?</div>
+                            <h3 class="sj-search-page__empty-title">没有找到相关产品</h3>
+                            <p class="sj-search-page__empty-text">换个产品编号、名称或规格再试试</p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;div class="sj-search-page__empty"&gt;没有找到相关产品&lt;/div&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">uni-app 用法</h3>
+              <p class="example-description">业务层传入搜索词、历史词、热门词和产品列表，组件只负责展示和发出事件。</p>
+              <div class="usage-card" style="margin-top: 16px;">
+                <code class="command-line">&lt;sj-search-page :history="history" :hot-keywords="hotKeywords" /&gt;</code>
+                <code class="command-line">&lt;sj-search-page searched :products="products" :total="total" /&gt;</code>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

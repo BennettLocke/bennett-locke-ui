@@ -1,0 +1,276 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>命令面板组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="./page-shell.css?v=five-components-2">
+    <link rel="stylesheet" href="../css-components/command.css?v=command-1">
+    <style>
+      .command-effect-card {
+        height: 497px;
+        display: grid;
+        grid-template-rows: 392px 104px;
+      }
+
+      .command-rtl-card {
+        height: 561px;
+        display: grid;
+        grid-template-rows: 64px 392px 104px;
+      }
+
+      .command-dialog-preview {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+    </style>
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+</head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件">
+            <p class="sj-text-sidebar-label">组件</p>
+            <a class="sj-text-sidebar-item" href="./text.html">文字</a>
+            <a class="sj-text-sidebar-item" href="./button.html">按钮</a>
+            <a class="sj-text-sidebar-item" href="./alert.html">警报</a>
+            <a class="sj-text-sidebar-item" href="./alert-dialog.html">警报对话</a>
+            <a class="sj-text-sidebar-item" href="./badge.html">徽章</a>
+            <a class="sj-text-sidebar-item" href="./breadcrumb.html">面包屑</a>
+            <a class="sj-text-sidebar-item" href="./aspect-ratio.html">宽高比</a>
+            <a class="sj-text-sidebar-item" href="./avatar.html">头像</a>
+            <a class="sj-text-sidebar-item" href="./button-group.html">按钮组</a>
+            <a class="sj-text-sidebar-item" href="./calendar.html">日历</a>
+            <a class="sj-text-sidebar-item" href="./card.html">卡片</a>
+            <a class="sj-text-sidebar-item" href="./carousel.html">轮播</a>
+            <a class="sj-text-sidebar-item" href="./chart.html">图表</a>
+            <a class="sj-text-sidebar-item" href="./checkbox.html">复选框</a>
+            <a class="sj-text-sidebar-item" href="./collapsible.html">可折叠</a>
+            <a class="sj-text-sidebar-item" href="./combobox.html">组合框</a>
+            <a class="sj-text-sidebar-item is-active" href="./command.html">命令面板</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">命令面板</h1>
+          <p class="sj-text-page-description">用于搜索和快速执行操作的命令菜单。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">Radix UI</span>
+          <span class="sj-text-content-tab">Base UI</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card command-effect-card" style="margin-top: 16px;">
+            <div class="component-preview">
+              <div class="sj-command">
+                <div class="sj-command__input-wrap">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                  <input class="sj-command__input" type="text" placeholder="输入命令或搜索..." aria-label="输入命令或搜索">
+                </div>
+                <div class="sj-command__list" role="listbox">
+                  <div class="sj-command__group">
+                    <div class="sj-command__heading">建议</div>
+                    <div class="sj-command__item is-selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg><span class="sj-command__item-label">日历</span></div>
+                    <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg><span class="sj-command__item-label">搜索表情</span></div>
+                    <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M8 6h8"></path><path d="M16 14v4"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path></svg><span class="sj-command__item-label">计算器</span></div>
+                  </div>
+                  <div class="sj-command__separator"></div>
+                  <div class="sj-command__group">
+                    <div class="sj-command__heading">设置</div>
+                    <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="sj-command__item-label">个人资料</span><span class="sj-command__shortcut">⌘P</span></div>
+                    <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"></rect><path d="M2 10h20"></path></svg><span class="sj-command__item-label">账单</span><span class="sj-command__shortcut">⌘B</span></div>
+                    <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6V20a2 2 0 1 1-4 0v-.08a1.7 1.7 0 0 0-1-.52 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1H4a2 2 0 1 1 0-4h.08a1.7 1.7 0 0 0 .52-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6V4a2 2 0 1 1 4 0v.08a1.7 1.7 0 0 0 1 .52 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.2.34.4.68.6 1H20a2 2 0 1 1 0 4h-.08c-.2.32-.34.65-.52 1Z"></path></svg><span class="sj-command__item-label">设置</span><span class="sj-command__shortcut">⌘S</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>import { Command, CommandGroup, CommandInput, CommandItem } from "@/components/ui/command"</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>&lt;Command&gt;&lt;CommandInput placeholder="输入命令或搜索..." /&gt;&lt;CommandList&gt;...&lt;/CommandList&gt;&lt;/Command&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="about-title">
+          <h2 id="about-title" class="sj-text-section-title">关于</h2>
+          <p class="section-copy">Command 组件基于 <a href="https://github.com/dip/cmdk">cmdk</a> 构建，用于命令菜单、搜索入口和快速操作。</p>
+        </section>
+
+        <section class="section" aria-labelledby="install-title">
+          <h2 id="install-title" class="sj-text-section-title">安装</h2>
+          <div class="install-card" style="margin-top: 16px;">
+            <div class="install-tabs"><span class="install-tab-active">pnpm</span><span>npm</span><span>yarn</span><span>bun</span></div>
+            <code class="command-line">pnpm dlx shadcn@latest add command</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="usage-title">
+          <h2 id="usage-title" class="sj-text-section-title">用法</h2>
+          <div class="usage-card" style="margin-top: 16px;">
+            <code class="command-line">import { Command, CommandDialog, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"</code>
+            <code class="command-line">&lt;Command&gt;&lt;CommandInput /&gt;&lt;CommandList&gt;&lt;CommandGroup&gt;&lt;CommandItem /&gt;&lt;/CommandGroup&gt;&lt;/CommandList&gt;&lt;/Command&gt;</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="composition-title">
+          <h2 id="composition-title" class="sj-text-section-title">组合</h2>
+          <div class="composition-card" style="margin-top: 16px;">
+            <code class="command-line">Command</code>
+            <code class="command-line">├── CommandInput</code>
+            <code class="command-line">└── CommandList</code>
+            <code class="command-line">    ├── CommandEmpty</code>
+            <code class="command-line">    ├── CommandGroup</code>
+            <code class="command-line">    │   └── CommandItem</code>
+            <code class="command-line">    └── CommandSeparator</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article>
+              <h3 class="example-title">基础</h3>
+              <p class="example-description">打开一个简单的命令菜单对话框。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview"><button class="sj-command-trigger">打开菜单</button></div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;Button variant="outline" onClick={() =&gt; setOpen(true)}&gt;打开菜单&lt;/Button&gt;</code></div>
+                  <div class="code-row"><span class="code-number">2</span><code>&lt;CommandDialog open={open}&gt;&lt;Command&gt;...&lt;/Command&gt;&lt;/CommandDialog&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">快捷键</h3>
+              <p class="example-description">在项目右侧显示快捷键。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview"><button class="sj-command-trigger">打开菜单</button></div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;CommandItem&gt;&lt;span&gt;个人资料&lt;/span&gt;&lt;CommandShortcut&gt;⌘P&lt;/CommandShortcut&gt;&lt;/CommandItem&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">分组</h3>
+              <p class="example-description">使用分组和分隔线组织命令项目。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview"><button class="sj-command-trigger">打开菜单</button></div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;CommandGroup heading="建议"&gt;...&lt;/CommandGroup&gt;</code></div>
+                  <div class="code-row"><span class="code-number">2</span><code>&lt;CommandSeparator /&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">多组和多项目</h3>
+              <p class="example-description">包含更多分组和项目时，列表区域保持可滚动。</p>
+              <div class="component-card command-effect-card" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="sj-command sj-command--scroll">
+                    <div class="sj-command__input-wrap">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                      <input class="sj-command__input" type="text" placeholder="输入命令或搜索..." aria-label="输入命令或搜索">
+                    </div>
+                    <div class="sj-command__list" role="listbox">
+                      <div class="sj-command__group">
+                        <div class="sj-command__heading">导航</div>
+                        <div class="sj-command__item is-selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7"></path><path d="M9 22V12h6v10"></path></svg><span class="sj-command__item-label">首页</span><span class="sj-command__shortcut">⌘H</span></div>
+                        <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="M22 7 12 13 2 7"></path></svg><span class="sj-command__item-label">收件箱</span><span class="sj-command__shortcut">⌘I</span></div>
+                        <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span class="sj-command__item-label">文档</span><span class="sj-command__shortcut">⌘D</span></div>
+                      </div>
+                      <div class="sj-command__separator"></div>
+                      <div class="sj-command__group">
+                        <div class="sj-command__heading">操作</div>
+                        <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg><span class="sj-command__item-label">新建文件</span><span class="sj-command__shortcut">⌘N</span></div>
+                        <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10v6"></path><path d="M9 13h6"></path><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 4A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span class="sj-command__item-label">新建文件夹</span><span class="sj-command__shortcut">⇧⌘N</span></div>
+                        <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span class="sj-command__item-label">复制</span><span class="sj-command__shortcut">⌘C</span></div>
+                        <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg><span class="sj-command__item-label">剪切</span><span class="sj-command__shortcut">⌘X</span></div>
+                      </div>
+                      <div class="sj-command__separator"></div>
+                      <div class="sj-command__group">
+                        <div class="sj-command__heading">账户</div>
+                        <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="sj-command__item-label">个人资料</span><span class="sj-command__shortcut">⌘P</span></div>
+                        <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="sj-command__item-label">通知</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;CommandList&gt;&lt;CommandGroup heading="导航"&gt;...&lt;/CommandGroup&gt;&lt;/CommandList&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="rtl-title">
+          <h2 id="rtl-title" class="sj-text-section-title">RTL</h2>
+          <p class="section-copy">从右到左语言下，输入框、分组、图标和快捷键位置跟随方向。</p>
+          <div class="component-card command-rtl-card" style="margin-top: 16px;">
+            <div class="sj-command-rtl-toolbar">
+              <span class="sj-command-rtl-select">阿拉伯语 (العربية)<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+              <button class="sj-command-rtl-toggle">切换</button>
+            </div>
+            <div class="component-preview" dir="rtl">
+              <div class="sj-command">
+                <div class="sj-command__input-wrap">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                  <input class="sj-command__input" type="text" placeholder="اكتب أمراً أو ابحث..." aria-label="اكتب أمراً أو ابحث">
+                </div>
+                <div class="sj-command__list" role="listbox">
+                  <div class="sj-command__group">
+                    <div class="sj-command__heading">اقتراحات</div>
+                    <div class="sj-command__item is-selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg><span class="sj-command__item-label">التقويم</span></div>
+                    <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg><span class="sj-command__item-label">البحث عن الرموز التعبيرية</span></div>
+                    <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M8 6h8"></path><path d="M16 14v4"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path></svg><span class="sj-command__item-label">الآلة الحاسبة</span></div>
+                  </div>
+                  <div class="sj-command__separator"></div>
+                  <div class="sj-command__group">
+                    <div class="sj-command__heading">الإعدادات</div>
+                    <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="sj-command__item-label">الملف الشخصي</span><span class="sj-command__shortcut">⌘P</span></div>
+                    <div class="sj-command__item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"></rect><path d="M2 10h20"></path></svg><span class="sj-command__item-label">الفوترة</span><span class="sj-command__shortcut">⌘B</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>&lt;div dir="rtl"&gt;&lt;Command&gt;...&lt;/Command&gt;&lt;/div&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="api-title">
+          <h2 id="api-title" class="sj-text-section-title">API</h2>
+          <table class="api-table" style="margin-top: 16px;">
+            <thead><tr><th>部件</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>Command</td><td>命令菜单根容器。</td></tr>
+              <tr><td>CommandInput</td><td>搜索输入框。</td></tr>
+              <tr><td>CommandList</td><td>承载分组、空状态和项目的列表区域。</td></tr>
+              <tr><td>CommandItem</td><td>可选择的命令项目。</td></tr>
+              <tr><td>CommandDialog</td><td>放在对话框中的命令菜单。</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

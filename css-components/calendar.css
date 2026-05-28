@@ -1,0 +1,312 @@
+:root {
+  --sj-calendar-border: #e4e4e7;
+  --sj-calendar-foreground: #18181b;
+  --sj-calendar-muted: #71717a;
+  --sj-calendar-muted-bg: #f4f4f5;
+  --sj-calendar-primary: #18181b;
+  --sj-calendar-primary-foreground: #fafafa;
+  --sj-calendar-background: #ffffff;
+  --sj-calendar-cell-size: 28px;
+  --sj-calendar-cell-radius: 10px;
+  --sj-calendar-scale: var(--sj-text-scale, 1);
+}
+
+.sj-calendar {
+  width: fit-content;
+  display: block;
+  padding: calc(8px * var(--sj-calendar-scale));
+  border: 1px solid var(--sj-calendar-border);
+  border-radius: calc(10px * var(--sj-calendar-scale));
+  background: var(--sj-calendar-background);
+  color: var(--sj-calendar-foreground);
+  font-family: var(--sj-font-sans);
+  font-size: calc(14px * var(--sj-calendar-scale));
+  line-height: calc(20px * var(--sj-calendar-scale));
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.sj-calendar--frameless {
+  border-color: transparent;
+  background: transparent;
+}
+
+.sj-calendar--large {
+  --sj-calendar-cell-size: 40px;
+}
+
+.sj-calendar--comfortable {
+  --sj-calendar-cell-size: 38px;
+}
+
+.sj-calendar--with-presets,
+.sj-calendar--with-time {
+  overflow: hidden;
+  padding: 0;
+}
+
+.sj-calendar--with-presets > .sj-calendar__months,
+.sj-calendar--with-time > .sj-calendar__months {
+  padding: calc(8px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__months {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__months--row {
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+.sj-calendar__month {
+  position: relative;
+  width: calc(var(--sj-calendar-cell-size) * 7 * var(--sj-calendar-scale));
+  display: grid;
+  gap: calc(16px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__month--week-numbers {
+  width: calc(var(--sj-calendar-cell-size) * 8 * var(--sj-calendar-scale));
+}
+
+.sj-calendar__caption {
+  height: calc(var(--sj-calendar-cell-size) * var(--sj-calendar-scale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(var(--sj-calendar-cell-size) * var(--sj-calendar-scale));
+  color: var(--sj-calendar-foreground);
+  font-size: calc(14px * var(--sj-calendar-scale));
+  line-height: calc(20px * var(--sj-calendar-scale));
+  font-weight: 500;
+}
+
+.sj-calendar__caption-selects {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(4px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__caption-select {
+  min-width: 0;
+  height: calc(20px * var(--sj-calendar-scale));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sj-calendar-foreground);
+  font-family: var(--sj-font-sans);
+  font-size: calc(14px * var(--sj-calendar-scale));
+  line-height: calc(20px * var(--sj-calendar-scale));
+  font-weight: 500;
+  appearance: auto;
+}
+
+.sj-calendar__caption-select--month {
+  width: calc(41px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__caption-select--year {
+  width: calc(54px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.sj-calendar__nav-button {
+  width: calc(var(--sj-calendar-cell-size) * var(--sj-calendar-scale));
+  height: calc(var(--sj-calendar-cell-size) * var(--sj-calendar-scale));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: calc(var(--sj-calendar-cell-radius) * var(--sj-calendar-scale));
+  background: transparent;
+  color: var(--sj-calendar-foreground);
+  font-family: var(--sj-font-sans);
+  font-size: calc(14px * var(--sj-calendar-scale));
+  line-height: calc(20px * var(--sj-calendar-scale));
+  font-weight: 500;
+  pointer-events: auto;
+}
+
+.sj-calendar__nav-button svg {
+  width: calc(16px * var(--sj-calendar-scale));
+  height: calc(16px * var(--sj-calendar-scale));
+  stroke: currentColor;
+}
+
+.sj-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, calc(var(--sj-calendar-cell-size) * var(--sj-calendar-scale)));
+  column-gap: 0;
+  row-gap: calc(8px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__grid--week-numbers {
+  grid-template-columns: repeat(8, calc(var(--sj-calendar-cell-size) * var(--sj-calendar-scale)));
+}
+
+.sj-calendar__weekday,
+.sj-calendar__week-number {
+  width: calc(var(--sj-calendar-cell-size) * var(--sj-calendar-scale));
+  height: calc(19.2px * var(--sj-calendar-scale));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--sj-calendar-cell-radius) * var(--sj-calendar-scale));
+  color: var(--sj-calendar-muted);
+  font-size: calc(12.8px * var(--sj-calendar-scale));
+  line-height: calc(19.2px * var(--sj-calendar-scale));
+  font-weight: 400;
+}
+
+.sj-calendar__day {
+  width: calc(var(--sj-calendar-cell-size) * var(--sj-calendar-scale));
+  height: calc(var(--sj-calendar-cell-size) * var(--sj-calendar-scale));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: calc(4px * var(--sj-calendar-scale));
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--sj-calendar-cell-radius) * var(--sj-calendar-scale));
+  background: transparent;
+  color: var(--sj-calendar-foreground);
+  font-family: var(--sj-font-sans);
+  font-size: calc(14px * var(--sj-calendar-scale));
+  line-height: calc(14px * var(--sj-calendar-scale));
+  font-weight: 400;
+  cursor: default;
+  appearance: none;
+}
+
+.sj-calendar__day--outside,
+.sj-calendar__day--disabled {
+  color: var(--sj-calendar-muted);
+}
+
+.sj-calendar__day--disabled {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.sj-calendar__day--today {
+  background: var(--sj-calendar-muted-bg);
+}
+
+.sj-calendar__day--selected,
+.sj-calendar__day--range-start,
+.sj-calendar__day--range-end {
+  background: var(--sj-calendar-primary);
+  color: var(--sj-calendar-primary-foreground);
+}
+
+.sj-calendar__day--range-start {
+  border-radius: calc(8px * var(--sj-calendar-scale)) 0 0 calc(8px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__day--range-end {
+  border-radius: 0 calc(8px * var(--sj-calendar-scale)) calc(8px * var(--sj-calendar-scale)) 0;
+}
+
+.sj-calendar__day--range-single-start,
+.sj-calendar__day--range-single-end {
+  border-radius: calc(8px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__day--range-middle {
+  border-radius: 0;
+  background: var(--sj-calendar-muted-bg);
+  color: var(--sj-calendar-foreground);
+}
+
+.sj-calendar__day-note {
+  display: block;
+  color: currentColor;
+  font-size: calc(10px * var(--sj-calendar-scale));
+  line-height: calc(10px * var(--sj-calendar-scale));
+  opacity: 0.7;
+}
+
+.sj-calendar__presets {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(8px * var(--sj-calendar-scale));
+  padding: calc(12px * var(--sj-calendar-scale));
+  border-top: 1px solid var(--sj-calendar-border);
+}
+
+.sj-calendar__presets--five {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.sj-calendar__presets--five > *:nth-child(-n+3) {
+  grid-column: span 2;
+}
+
+.sj-calendar__presets--five > *:nth-child(n+4) {
+  grid-column: span 3;
+}
+
+.sj-calendar__time {
+  display: grid;
+  gap: calc(16px * var(--sj-calendar-scale));
+  padding: calc(12px * var(--sj-calendar-scale));
+  border-top: 1px solid var(--sj-calendar-border);
+}
+
+.sj-calendar__field {
+  display: grid;
+  gap: calc(6px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__label {
+  color: var(--sj-calendar-foreground);
+  font-size: calc(14px * var(--sj-calendar-scale));
+  line-height: calc(20px * var(--sj-calendar-scale));
+  font-weight: 500;
+}
+
+.sj-calendar__input {
+  width: 100%;
+  height: calc(36px * var(--sj-calendar-scale));
+  display: flex;
+  align-items: center;
+  gap: calc(8px * var(--sj-calendar-scale));
+  padding: 0 calc(10px * var(--sj-calendar-scale));
+  border: 1px solid var(--sj-calendar-border);
+  border-radius: calc(10px * var(--sj-calendar-scale));
+  background: #ffffff;
+  color: var(--sj-calendar-foreground);
+  font-family: var(--sj-font-sans);
+  font-size: calc(14px * var(--sj-calendar-scale));
+  line-height: calc(20px * var(--sj-calendar-scale));
+}
+
+.sj-calendar__input svg {
+  width: calc(16px * var(--sj-calendar-scale));
+  height: calc(16px * var(--sj-calendar-scale));
+  color: var(--sj-calendar-muted);
+  stroke: currentColor;
+}
+
+@media (min-width: 768px) {
+  .sj-calendar__months--row {
+    flex-direction: row;
+  }
+}

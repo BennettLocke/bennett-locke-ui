@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>数据表格组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="../css-components/data-table.css?v=data-table-1">
+    <link rel="stylesheet" href="./page-shell.css?v=five-components-2">
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+    <style>
+      .table-demo-area { min-height: 236px; display: flex; align-items: center; justify-content: center; }
+      .table-demo-area .sj-data-table { width: 520px; }
+      .table-demo-compact .sj-data-table { width: 420px; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航"><div class="sidebar-inner"><nav class="sidebar-group" aria-label="组件"></nav></div></aside>
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">数据表格</h1>
+          <p class="sj-text-page-description">使用 TanStack Table 构建强大的表格和数据网格。</p>
+        </header>
+        <nav class="tabs" aria-label="版本"><span class="sj-text-content-tab tab-active">Radix UI</span><span class="sj-text-content-tab">Base UI</span></nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--default" style="margin-top: 16px;">
+            <div class="component-preview table-demo-area">
+              <div class="sj-data-table">
+                <div class="sj-data-table__toolbar"><input class="sj-data-table__filter" placeholder="筛选邮箱..."><button class="sj-data-table__column-button">列</button></div>
+                <div class="sj-data-table__frame"><table class="sj-data-table__table"><thead><tr><th style="width:44px"><span class="sj-data-table__checkbox"></span></th><th>状态</th><th>邮箱</th><th class="is-right">金额</th><th style="width:44px"></th></tr></thead><tbody>
+                  <tr><td><span class="sj-data-table__checkbox"></span></td><td>success</td><td>ken99@example.com</td><td class="is-right">$316.00</td><td><button class="sj-data-table__action">•••</button></td></tr>
+                  <tr><td><span class="sj-data-table__checkbox"></span></td><td>success</td><td>Abe45@example.com</td><td class="is-right">$242.00</td><td><button class="sj-data-table__action">•••</button></td></tr>
+                  <tr><td><span class="sj-data-table__checkbox"></span></td><td>processing</td><td>Monserrat44@example.com</td><td class="is-right">$837.00</td><td><button class="sj-data-table__action">•••</button></td></tr>
+                  <tr><td><span class="sj-data-table__checkbox"></span></td><td>failed</td><td>carmella@example.com</td><td class="is-right">$721.00</td><td><button class="sj-data-table__action">•••</button></td></tr>
+                </tbody></table></div>
+                <div class="sj-data-table__footer"><span>已选择 0 / 5 行。</span><span class="sj-data-table__pager"><button class="sj-data-table__pager-button">上一页</button><button class="sj-data-table__pager-button">下一页</button></span></div>
+              </div>
+            </div>
+            <div class="component-code"><div class="code-row"><span class="code-number">1</span><code>import { DataTable } from "@/components/ui/data-table"</code></div><div class="code-row"><span class="code-number">2</span><code>&lt;DataTable columns={columns} data={data} /&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="install-title"><h2 id="install-title" class="sj-text-section-title">安装</h2><div class="install-card" style="margin-top: 16px;"><div class="install-tabs"><span class="install-tab-active">pnpm</span><span>npm</span><span>yarn</span><span>bun</span></div><code class="command-line">pnpm dlx shadcn@latest add table</code><code class="command-line">pnpm add @tanstack/react-table</code></div></section>
+        <section class="section" aria-labelledby="usage-title"><h2 id="usage-title" class="sj-text-section-title">用法</h2><div class="usage-card" style="margin-top: 16px;"><code class="command-line">import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"</code><code class="command-line">&lt;DataTable columns={columns} data={payments} /&gt;</code></div></section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article><h3 class="example-title">基础表格</h3><p class="example-description">从列定义和数据渲染一个基础表格。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview table-demo-area table-demo-compact"><div class="sj-data-table"><div class="sj-data-table__frame"><table class="sj-data-table__table"><thead><tr><th>状态</th><th>邮箱</th><th class="is-right">金额</th></tr></thead><tbody><tr><td>success</td><td>m@example.com</td><td class="is-right">$100.00</td></tr><tr><td>processing</td><td>example@gmail.com</td><td class="is-right">$125.00</td></tr></tbody></table></div></div></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;Table&gt;...&lt;/Table&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+            <article><h3 class="example-title">行操作</h3><p class="example-description">在行末使用下拉菜单放置操作。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview table-demo-area table-demo-compact"><div class="sj-data-table"><div class="sj-data-table__frame"><table class="sj-data-table__table"><tbody><tr><td>success</td><td>ken99@example.com</td><td class="is-right">$316.00</td><td><button class="sj-data-table__action">•••</button></td></tr><tr><td>failed</td><td>carmella@example.com</td><td class="is-right">$721.00</td><td><button class="sj-data-table__action">•••</button></td></tr></tbody></table></div></div></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;DropdownMenu&gt;&lt;DropdownMenuTrigger&gt;...&lt;/DropdownMenuTrigger&gt;&lt;/DropdownMenu&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+            <article><h3 class="example-title">分页</h3><p class="example-description">在底部加入上一页和下一页。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview table-demo-area"><div class="sj-data-table"><div class="sj-data-table__footer"><span>已选择 0 / 5 行。</span><span class="sj-data-table__pager"><button class="sj-data-table__pager-button">上一页</button><button class="sj-data-table__pager-button">下一页</button></span></div></div></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>table.previousPage(); table.nextPage()</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+            <article><h3 class="example-title">排序</h3><p class="example-description">让列标题可以切换排序。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview table-demo-area table-demo-compact"><button class="sj-button sj-button--outline sj-button--md">邮箱 ↑</button></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>column.toggleSorting(column.getIsSorted() === "asc")</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+            <article><h3 class="example-title">筛选</h3><p class="example-description">用输入框过滤邮箱列。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview table-demo-area"><input class="sj-data-table__filter" placeholder="筛选邮箱..."></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>table.getColumn("email")?.setFilterValue(value)</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+            <article><h3 class="example-title">可见性</h3><p class="example-description">用列菜单控制哪些列显示。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview table-demo-area"><button class="sj-data-table__column-button">列</button></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>column.toggleVisibility(value)</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+            <article><h3 class="example-title">行选择</h3><p class="example-description">添加复选框列选择行。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview table-demo-area"><span class="sj-data-table__checkbox"></span><span class="sj-text-body" style="margin-left:8px;">选择付款记录</span></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>row.toggleSelected(!!value)</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+            <article><h3 class="example-title">可复用组件</h3><p class="example-description">把分页、列标题、列切换拆成可复用组件。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview table-demo-area"><div class="demo-row"><button class="sj-button sj-button--outline sj-button--md">列标题</button><button class="sj-button sj-button--outline sj-button--md">分页</button><button class="sj-button sj-button--outline sj-button--md">列切换</button></div></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;DataTablePagination table={table} /&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

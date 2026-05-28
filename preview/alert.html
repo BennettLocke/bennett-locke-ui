@@ -1,0 +1,580 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>警报组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="../css-components/alert.css">
+    <style>
+      :root {
+        --page-border: #e4e4e7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: var(--sj-text-foreground);
+        font-family: var(--sj-font-sans);
+        letter-spacing: 0;
+        text-size-adjust: 100%;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 224px minmax(0, 1fr);
+      }
+
+      .sidebar {
+        height: 100vh;
+        overflow: auto;
+        border-right: 1px solid var(--page-border);
+      }
+
+      .sidebar-inner {
+        width: 192px;
+        margin: 0 auto;
+        padding: 44px 0;
+      }
+
+      .sidebar-group {
+        display: grid;
+        justify-items: start;
+        gap: 2px;
+      }
+
+      .content {
+        width: min(784px, calc(100vw - 304px));
+        min-width: 0;
+        padding: 96px 0 120px;
+        margin-left: 48px;
+      }
+
+      .header {
+        display: grid;
+        gap: 8px;
+      }
+
+      .tabs {
+        height: 54px;
+        display: flex;
+        align-items: end;
+        gap: 32px;
+        margin-top: 28px;
+        border-bottom: 1px solid var(--page-border);
+      }
+
+      .tab-active {
+        position: relative;
+      }
+
+      .tab-active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: #18181b;
+      }
+
+      .section {
+        padding-top: 48px;
+      }
+
+      .section + .section {
+        padding-top: 64px;
+      }
+
+      .section-copy {
+        margin: 8px 0 0;
+        max-width: 620px;
+        color: #71717a;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .example-stack {
+        display: grid;
+        gap: 48px;
+        margin-top: 24px;
+      }
+
+      .example-title {
+        margin: 0;
+        color: #18181b;
+        font-size: 18px;
+        line-height: 28px;
+        font-weight: 500;
+      }
+
+      .example-description {
+        margin: 4px 0 0;
+        color: #71717a;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+      }
+
+      .component-card {
+        width: 640px;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--page-border);
+        border-radius: 14px;
+      }
+
+      .component-card--default {
+        height: 393px;
+        display: grid;
+        grid-template-rows: 288px 104px;
+      }
+
+      .component-card--rtl {
+        height: 457px;
+        display: grid;
+        grid-template-rows: 64px 288px 104px;
+      }
+
+      .component-preview {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #ffffff;
+      }
+
+      .component-code {
+        position: relative;
+        min-width: 0;
+        display: grid;
+        align-content: start;
+        gap: 8px;
+        padding: 18px 32px;
+        border-top: 1px solid var(--page-border);
+        background: linear-gradient(#fafafa, #ffffff);
+        color: #a1a1aa;
+      }
+
+      .component-code::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.84) 72%);
+        pointer-events: none;
+      }
+
+      .code-row {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+        font-family: var(--sj-font-code);
+        font-size: 14px;
+        line-height: 21px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      .code-number {
+        color: #a1a1aa;
+        text-align: right;
+      }
+
+      .code-row code {
+        overflow: hidden;
+        color: #a1a1aa;
+        text-overflow: ellipsis;
+      }
+
+      .view-code {
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .alert-stack {
+        width: 448px;
+        max-width: 100%;
+        display: grid;
+        align-items: start;
+        gap: 16px;
+      }
+
+      .alert-single {
+        width: 448px;
+        max-width: 100%;
+      }
+
+      .rtl-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--page-border);
+      }
+
+      .rtl-select {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #18181b;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+      }
+
+      .install-card,
+      .usage-card,
+      .composition-card {
+        width: 640px;
+        max-width: 100%;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #f4f4f5;
+      }
+
+      .install-tabs {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 16px;
+        border-bottom: 1px solid #e4e4e7;
+        color: #71717a;
+        font-family: var(--sj-font-code);
+        font-size: 13px;
+        line-height: 20px;
+      }
+
+      .install-tab-active {
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #18181b;
+        font-family: var(--sj-font-sans);
+        font-weight: 500;
+      }
+
+      .command-line {
+        display: block;
+        padding: 16px 20px;
+        color: #18181b;
+        font-family: var(--sj-font-code);
+        font-size: 14px;
+        line-height: 21px;
+        white-space: nowrap;
+        overflow-x: auto;
+      }
+
+      .inline-code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: #f4f4f5;
+        color: #18181b;
+        font-family: var(--sj-font-code);
+        font-size: 13px;
+      }
+
+      .api-table {
+        width: 640px;
+        max-width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .api-table th,
+      .api-table td {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--page-border);
+        text-align: left;
+      }
+
+      .api-table th {
+        color: #71717a;
+        font-weight: 500;
+      }
+
+      @media (max-width: 900px) {
+        .page {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          display: none;
+        }
+
+        .content {
+          width: auto;
+          margin: 0;
+          padding: 40px 24px 80px;
+        }
+
+        .component-card--default,
+        .component-card--rtl {
+          height: auto;
+          grid-template-rows: auto;
+        }
+
+        .component-preview {
+          min-height: 288px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+</head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件">
+            <p class="sj-text-sidebar-label">组件</p>
+            <a class="sj-text-sidebar-item" href="./text.html">文字</a>
+            <a class="sj-text-sidebar-item" href="./button.html">按钮</a>
+            <a class="sj-text-sidebar-item is-active" href="./alert.html">警报</a>
+            <a class="sj-text-sidebar-item" href="./alert-dialog.html">警报对话</a>
+            <a class="sj-text-sidebar-item" href="./badge.html">徽章</a>
+            <a class="sj-text-sidebar-item" href="./breadcrumb.html">面包屑</a>
+            <a class="sj-text-sidebar-item" href="./aspect-ratio.html">宽高比</a>
+            <a class="sj-text-sidebar-item" href="./avatar.html">头像</a>
+            <a class="sj-text-sidebar-item" href="./button-group.html">按钮组</a>
+            <a class="sj-text-sidebar-item" href="./calendar.html">日历</a>
+            <a class="sj-text-sidebar-item" href="./card.html">卡片</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">警报</h1>
+          <p class="sj-text-page-description">为需要用户注意的信息显示一块提示。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">Radix UI</span>
+          <span class="sj-text-content-tab">Base UI</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--default" style="margin-top: 16px;">
+            <div class="component-preview">
+              <div class="alert-stack">
+                <div class="sj-alert sj-alert--with-icon" role="alert">
+                  <svg class="sj-alert__icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <div class="sj-alert__title">付款成功</div>
+                  <div class="sj-alert__description">你的 29.99 美元付款已经处理完成，收据已经发送到你的邮箱地址。</div>
+                </div>
+                <div class="sj-alert sj-alert--with-icon" role="alert">
+                  <svg class="sj-alert__icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 16v-4"></path>
+                    <path d="M12 8h.01"></path>
+                  </svg>
+                  <div class="sj-alert__title">新功能可用</div>
+                  <div class="sj-alert__description">我们已经添加深色模式支持。你可以在账户设置中启用它。</div>
+                </div>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>import { CheckCircle2Icon, InfoIcon } from "lucide-react"</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"</code></div>
+              <div class="code-row"><span class="code-number">3</span><code>&lt;Alert&gt;...&lt;/Alert&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="installation-title">
+          <h2 id="installation-title" class="sj-text-section-title">安装</h2>
+          <div class="install-card" style="margin-top: 24px;">
+            <div class="install-tabs">
+              <span class="install-tab-active">pnpm</span>
+              <span>npm</span>
+              <span>yarn</span>
+              <span>bun</span>
+            </div>
+            <code class="command-line">pnpm dlx shadcn@latest add alert</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="usage-title">
+          <h2 id="usage-title" class="sj-text-section-title">用法</h2>
+          <div class="usage-card" style="margin-top: 24px;">
+            <code class="command-line">import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"</code>
+            <code class="command-line">&lt;Alert&gt;&lt;InfoIcon /&gt;&lt;AlertTitle&gt;请注意&lt;/AlertTitle&gt;&lt;AlertDescription&gt;你可以使用 CLI 添加组件和依赖。&lt;/AlertDescription&gt;&lt;/Alert&gt;</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="composition-title">
+          <h2 id="composition-title" class="sj-text-section-title">组合</h2>
+          <p class="section-copy">使用下面的结构组合一个警报。</p>
+          <div class="composition-card" style="margin-top: 24px;">
+            <code class="command-line">Alert<br>├── Icon<br>├── AlertTitle<br>├── AlertDescription<br>└── AlertAction</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article>
+              <h3 class="example-title">基础</h3>
+              <p class="example-description">带图标、标题和说明的基础警报。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="sj-alert sj-alert--with-icon alert-single" role="alert">
+                    <svg class="sj-alert__icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                    <div class="sj-alert__title">账户已更新成功</div>
+                    <div class="sj-alert__description">你的资料信息已经保存，所有变更会立即同步到当前账户。</div>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>import { CheckCircle2Icon } from "lucide-react"</code></div>
+                  <div class="code-row"><span class="code-number">2</span><code>&lt;Alert&gt;&lt;CheckCircle2Icon /&gt;...&lt;/Alert&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">危险</h3>
+              <p class="example-description">使用 <span class="inline-code">variant="destructive"</span> 创建危险警报。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="sj-alert sj-alert--with-icon sj-alert--destructive alert-single" role="alert">
+                    <svg class="sj-alert__icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 8v4"></path>
+                      <path d="M12 16h.01"></path>
+                    </svg>
+                    <div class="sj-alert__title">付款失败</div>
+                    <div class="sj-alert__description">无法处理你的付款。请检查付款方式，然后再试一次。</div>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>import { AlertCircleIcon } from "lucide-react"</code></div>
+                  <div class="code-row"><span class="code-number">2</span><code>&lt;Alert variant="destructive"&gt;...&lt;/Alert&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">操作</h3>
+              <p class="example-description">使用 AlertAction 在警报里添加按钮或其它操作元素。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="sj-alert sj-alert--with-action alert-single" role="alert">
+                    <div class="sj-alert__title">深色模式现已可用</div>
+                    <div class="sj-alert__description">你可以在个人资料设置中启用它。</div>
+                    <div class="sj-alert__action">
+                      <button class="sj-button sj-button--default sj-button--xs">启用</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;Alert&gt;&lt;AlertAction&gt;&lt;Button&gt;启用&lt;/Button&gt;&lt;/AlertAction&gt;&lt;/Alert&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">自定义颜色</h3>
+              <p class="example-description">通过添加自定义颜色类来调整警报颜色。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="sj-alert sj-alert--with-icon sj-alert--amber alert-single" role="alert">
+                    <svg class="sj-alert__icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+                      <path d="M12 9v4"></path>
+                      <path d="M12 17h.01"></path>
+                    </svg>
+                    <div class="sj-alert__title">你的订阅将在 3 天后过期。</div>
+                    <div class="sj-alert__description">立即续费以避免服务中断，或升级到付费方案继续使用服务。</div>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>import { AlertTriangleIcon } from "lucide-react"</code></div>
+                  <div class="code-row"><span class="code-number">2</span><code>&lt;Alert className="bg-amber-50 dark:bg-amber-950"&gt;...&lt;/Alert&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="rtl-title">
+          <h2 id="rtl-title" class="sj-text-section-title">RTL</h2>
+          <p class="section-copy">启用 RTL 支持时，图标、文本和操作位置应随方向切换。</p>
+          <div class="component-card component-card--rtl" style="margin-top: 24px;">
+            <div class="rtl-header">
+              <span class="rtl-select">Arabic (العربية)</span>
+              <span class="rtl-select">Toggle</span>
+            </div>
+            <div class="component-preview" dir="rtl">
+              <div class="alert-stack">
+                <div class="sj-alert sj-alert--with-icon" role="alert">
+                  <svg class="sj-alert__icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <div class="sj-alert__title">تم الدفع بنجاح</div>
+                  <div class="sj-alert__description">تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.</div>
+                </div>
+                <div class="sj-alert sj-alert--with-icon" role="alert">
+                  <svg class="sj-alert__icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 16v-4"></path>
+                    <path d="M12 8h.01"></path>
+                  </svg>
+                  <div class="sj-alert__title">ميزة جديدة متاحة</div>
+                  <div class="sj-alert__description">لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.</div>
+                </div>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>"use client"</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>&lt;div dir="rtl"&gt;&lt;Alert&gt;...&lt;/Alert&gt;&lt;/div&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="api-title">
+          <h2 id="api-title" class="sj-text-section-title">API</h2>
+          <table class="api-table" style="margin-top: 24px;">
+            <thead>
+              <tr><th>组件</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="inline-code">Alert</span></td><td>显示需要用户注意的提示信息。</td></tr>
+              <tr><td><span class="inline-code">AlertTitle</span></td><td>显示警报标题。</td></tr>
+              <tr><td><span class="inline-code">AlertDescription</span></td><td>显示警报说明或内容。</td></tr>
+              <tr><td><span class="inline-code">AlertAction</span></td><td>显示位于右上角的操作元素。</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

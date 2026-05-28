@@ -1,0 +1,659 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>警报对话组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="../css-components/alert-dialog.css">
+    <style>
+      :root {
+        --page-border: #e4e4e7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: var(--sj-text-foreground);
+        font-family: var(--sj-font-sans);
+        letter-spacing: 0;
+        text-size-adjust: 100%;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 224px minmax(0, 1fr);
+      }
+
+      .sidebar {
+        height: 100vh;
+        overflow: auto;
+        border-right: 1px solid var(--page-border);
+      }
+
+      .sidebar-inner {
+        width: 192px;
+        margin: 0 auto;
+        padding: 44px 0;
+      }
+
+      .sidebar-group {
+        display: grid;
+        justify-items: start;
+        gap: 2px;
+      }
+
+      .content {
+        width: min(784px, calc(100vw - 304px));
+        min-width: 0;
+        padding: 96px 0 120px;
+        margin-left: 48px;
+      }
+
+      .header {
+        display: grid;
+        gap: 8px;
+      }
+
+      .tabs {
+        height: 54px;
+        display: flex;
+        align-items: end;
+        gap: 32px;
+        margin-top: 28px;
+        border-bottom: 1px solid var(--page-border);
+      }
+
+      .tab-active {
+        position: relative;
+      }
+
+      .tab-active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: #18181b;
+      }
+
+      .section {
+        padding-top: 48px;
+      }
+
+      .section + .section {
+        padding-top: 64px;
+      }
+
+      .section-copy {
+        margin: 8px 0 0;
+        max-width: 620px;
+        color: #71717a;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .example-stack {
+        display: grid;
+        gap: 48px;
+        margin-top: 24px;
+      }
+
+      .example-title {
+        margin: 0;
+        color: #18181b;
+        font-size: 18px;
+        line-height: 28px;
+        font-weight: 500;
+      }
+
+      .example-description {
+        margin: 4px 0 0;
+        color: #71717a;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+      }
+
+      .component-card {
+        width: 640px;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--page-border);
+        border-radius: 14px;
+      }
+
+      .component-card--default {
+        height: 393px;
+        display: grid;
+        grid-template-rows: 288px 104px;
+      }
+
+      .component-card--rtl {
+        height: 457px;
+        display: grid;
+        grid-template-rows: 64px 288px 104px;
+      }
+
+      .component-preview {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        background: #ffffff;
+      }
+
+      .component-code {
+        position: relative;
+        min-width: 0;
+        display: grid;
+        align-content: start;
+        gap: 8px;
+        padding: 18px 32px;
+        border-top: 1px solid var(--page-border);
+        background: linear-gradient(#fafafa, #ffffff);
+        color: #a1a1aa;
+      }
+
+      .component-code::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.84) 72%);
+        pointer-events: none;
+      }
+
+      .code-row {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+        font-family: var(--sj-font-code);
+        font-size: 14px;
+        line-height: 21px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      .code-number {
+        color: #a1a1aa;
+        text-align: right;
+      }
+
+      .code-row code {
+        overflow: hidden;
+        color: #a1a1aa;
+        text-overflow: ellipsis;
+      }
+
+      .view-code {
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .demo-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .rtl-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--page-border);
+      }
+
+      .rtl-select {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #18181b;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+      }
+
+      .install-card,
+      .usage-card,
+      .composition-card {
+        width: 640px;
+        max-width: 100%;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #f4f4f5;
+      }
+
+      .install-tabs {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 16px;
+        border-bottom: 1px solid #e4e4e7;
+        color: #71717a;
+        font-family: var(--sj-font-code);
+        font-size: 13px;
+        line-height: 20px;
+      }
+
+      .install-tab-active {
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #18181b;
+        font-family: var(--sj-font-sans);
+        font-weight: 500;
+      }
+
+      .command-line {
+        display: block;
+        padding: 16px 20px;
+        color: #18181b;
+        font-family: var(--sj-font-code);
+        font-size: 14px;
+        line-height: 21px;
+        white-space: nowrap;
+        overflow-x: auto;
+      }
+
+      .inline-code {
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: #f4f4f5;
+        color: #18181b;
+        font-family: var(--sj-font-code);
+        font-size: 13px;
+      }
+
+      .api-table {
+        width: 640px;
+        max-width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .api-table th,
+      .api-table td {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--page-border);
+        text-align: left;
+      }
+
+      .api-table th {
+        color: #71717a;
+        font-weight: 500;
+      }
+
+      @media (max-width: 900px) {
+        .page {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          display: none;
+        }
+
+        .content {
+          width: auto;
+          margin: 0;
+          padding: 40px 24px 80px;
+        }
+
+        .component-card--default,
+        .component-card--rtl {
+          height: auto;
+          grid-template-rows: auto;
+        }
+
+        .component-preview {
+          min-height: 288px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+</head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件">
+            <p class="sj-text-sidebar-label">组件</p>
+            <a class="sj-text-sidebar-item" href="./text.html">文字</a>
+            <a class="sj-text-sidebar-item" href="./button.html">按钮</a>
+            <a class="sj-text-sidebar-item" href="./alert.html">警报</a>
+            <a class="sj-text-sidebar-item is-active" href="./alert-dialog.html">警报对话</a>
+            <a class="sj-text-sidebar-item" href="./badge.html">徽章</a>
+            <a class="sj-text-sidebar-item" href="./breadcrumb.html">面包屑</a>
+            <a class="sj-text-sidebar-item" href="./aspect-ratio.html">宽高比</a>
+            <a class="sj-text-sidebar-item" href="./avatar.html">头像</a>
+            <a class="sj-text-sidebar-item" href="./button-group.html">按钮组</a>
+            <a class="sj-text-sidebar-item" href="./calendar.html">日历</a>
+            <a class="sj-text-sidebar-item" href="./card.html">卡片</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">警报对话</h1>
+          <p class="sj-text-page-description">一个会打断用户的重要模态对话框，并期待用户给出明确响应。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">Radix UI</span>
+          <span class="sj-text-content-tab">Base UI</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--default" style="margin-top: 16px;">
+            <div class="component-preview">
+              <button class="sj-button sj-button--outline sj-button--md" data-dialog-open="basic">显示对话框</button>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>import { AlertDialog, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog"</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>&lt;AlertDialog&gt;&lt;AlertDialogTrigger asChild&gt;...&lt;/AlertDialogTrigger&gt;</code></div>
+              <div class="code-row"><span class="code-number">3</span><code>&lt;AlertDialogContent&gt;...&lt;/AlertDialogContent&gt;&lt;/AlertDialog&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="installation-title">
+          <h2 id="installation-title" class="sj-text-section-title">安装</h2>
+          <div class="install-card" style="margin-top: 24px;">
+            <div class="install-tabs">
+              <span class="install-tab-active">pnpm</span>
+              <span>npm</span>
+              <span>yarn</span>
+              <span>bun</span>
+            </div>
+            <code class="command-line">pnpm dlx shadcn@latest add alert-dialog</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="usage-title">
+          <h2 id="usage-title" class="sj-text-section-title">用法</h2>
+          <div class="usage-card" style="margin-top: 24px;">
+            <code class="command-line">import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"</code>
+            <code class="command-line">&lt;AlertDialog&gt;&lt;AlertDialogTrigger asChild&gt;&lt;Button variant="outline"&gt;显示对话框&lt;/Button&gt;&lt;/AlertDialogTrigger&gt;...&lt;/AlertDialog&gt;</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="composition-title">
+          <h2 id="composition-title" class="sj-text-section-title">组合</h2>
+          <p class="section-copy">使用下面的结构组合一个警报对话。</p>
+          <div class="composition-card" style="margin-top: 24px;">
+            <code class="command-line">AlertDialog<br>├── AlertDialogTrigger<br>└── AlertDialogContent<br>&nbsp;&nbsp;&nbsp;&nbsp;├── AlertDialogHeader<br>&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── AlertDialogMedia<br>&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── AlertDialogTitle<br>&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── AlertDialogDescription<br>&nbsp;&nbsp;&nbsp;&nbsp;└── AlertDialogFooter<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── AlertDialogCancel<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── AlertDialogAction</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article>
+              <h3 class="example-title">基础</h3>
+              <p class="example-description">带标题、说明、取消和继续按钮的基础警报对话。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <button class="sj-button sj-button--outline sj-button--md" data-dialog-open="basic">显示对话框</button>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;AlertDialogContent&gt;&lt;AlertDialogHeader&gt;...&lt;/AlertDialogHeader&gt;&lt;/AlertDialogContent&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">小尺寸</h3>
+              <p class="example-description">使用 <span class="inline-code">size="sm"</span> 让警报对话更小。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <button class="sj-button sj-button--outline sj-button--md" data-dialog-open="small">显示对话框</button>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;AlertDialogContent size="sm"&gt;...&lt;/AlertDialogContent&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">媒体</h3>
+              <p class="example-description">使用 AlertDialogMedia 添加图标或图片等媒体元素。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <button class="sj-button sj-button--outline sj-button--md" data-dialog-open="media">分享项目</button>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>import { CircleFadingPlusIcon } from "lucide-react"</code></div>
+                  <div class="code-row"><span class="code-number">2</span><code>&lt;AlertDialogMedia&gt;&lt;CircleFadingPlusIcon /&gt;&lt;/AlertDialogMedia&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">小尺寸带媒体</h3>
+              <p class="example-description">同时使用小尺寸和媒体元素。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <button class="sj-button sj-button--outline sj-button--md" data-dialog-open="small-media">显示对话框</button>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>import { BluetoothIcon } from "lucide-react"</code></div>
+                  <div class="code-row"><span class="code-number">2</span><code>&lt;AlertDialogContent size="sm"&gt;&lt;AlertDialogMedia&gt;...&lt;/AlertDialogMedia&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">危险</h3>
+              <p class="example-description">使用 AlertDialogAction 添加危险操作按钮。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <button class="sj-button sj-button--outline sj-button--md" data-dialog-open="destructive">删除聊天</button>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>import { Trash2Icon } from "lucide-react"</code></div>
+                  <div class="code-row"><span class="code-number">2</span><code>&lt;AlertDialogAction className={buttonVariants({ variant: "destructive" })}&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="rtl-title">
+          <h2 id="rtl-title" class="sj-text-section-title">RTL</h2>
+          <p class="section-copy">启用 RTL 支持时，标题、说明和按钮顺序应适配方向。</p>
+          <div class="component-card component-card--rtl" style="margin-top: 24px;">
+            <div class="rtl-header">
+              <span class="rtl-select">Arabic (العربية)</span>
+              <span class="rtl-select">Toggle</span>
+            </div>
+            <div class="component-preview" dir="rtl">
+              <div class="demo-row">
+                <button class="sj-button sj-button--outline sj-button--md" data-dialog-open="rtl-basic">إظهار الحوار</button>
+                <button class="sj-button sj-button--outline sj-button--md" data-dialog-open="rtl-small">إظهار الحوار (صغير)</button>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>"use client"</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>&lt;div dir="rtl"&gt;&lt;AlertDialog&gt;...&lt;/AlertDialog&gt;&lt;/div&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="api-title">
+          <h2 id="api-title" class="sj-text-section-title">API</h2>
+          <table class="api-table" style="margin-top: 24px;">
+            <thead>
+              <tr><th>属性</th><th>类型</th><th>默认值</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="inline-code">size</span></td><td><span class="inline-code">"default" | "sm"</span></td><td><span class="inline-code">"default"</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <div class="sj-alert-dialog-overlay" hidden data-dialog-overlay></div>
+
+    <div class="sj-alert-dialog-content" id="dialog-basic" role="alertdialog" aria-modal="true" hidden>
+      <div class="sj-alert-dialog-header">
+        <h2 class="sj-alert-dialog-title">你确定吗？</h2>
+        <p class="sj-alert-dialog-description">此操作无法撤销。这会从服务器永久删除你的账户。</p>
+      </div>
+      <div class="sj-alert-dialog-footer">
+        <button class="sj-button sj-button--outline sj-button--md" data-dialog-close>取消</button>
+        <button class="sj-button sj-button--default sj-button--md" data-dialog-close>继续</button>
+      </div>
+    </div>
+
+    <div class="sj-alert-dialog-content sj-alert-dialog-content--sm" id="dialog-small" role="alertdialog" aria-modal="true" hidden>
+      <div class="sj-alert-dialog-header">
+        <h2 class="sj-alert-dialog-title">允许配件连接？</h2>
+        <p class="sj-alert-dialog-description">是否允许这个 USB 配件连接到此设备？</p>
+      </div>
+      <div class="sj-alert-dialog-footer">
+        <button class="sj-button sj-button--outline sj-button--md" data-dialog-close>不允许</button>
+        <button class="sj-button sj-button--default sj-button--md" data-dialog-close>允许</button>
+      </div>
+    </div>
+
+    <div class="sj-alert-dialog-content sj-alert-dialog-content--has-media" id="dialog-media" role="alertdialog" aria-modal="true" hidden>
+      <div class="sj-alert-dialog-header">
+        <div class="sj-alert-dialog-media" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M8 12h8"></path>
+            <path d="M12 8v8"></path>
+          </svg>
+        </div>
+        <h2 class="sj-alert-dialog-title">分享项目？</h2>
+        <p class="sj-alert-dialog-description">生成一个可共享链接，让团队成员可以查看这个项目。</p>
+      </div>
+      <div class="sj-alert-dialog-footer">
+        <button class="sj-button sj-button--outline sj-button--md" data-dialog-close>取消</button>
+        <button class="sj-button sj-button--default sj-button--md" data-dialog-close>分享</button>
+      </div>
+    </div>
+
+    <div class="sj-alert-dialog-content sj-alert-dialog-content--sm sj-alert-dialog-content--has-media" id="dialog-small-media" role="alertdialog" aria-modal="true" hidden>
+      <div class="sj-alert-dialog-header">
+        <div class="sj-alert-dialog-media" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m7 7 10 10"></path>
+            <path d="m17 7-10 10"></path>
+            <path d="M6 20h12"></path>
+          </svg>
+        </div>
+        <h2 class="sj-alert-dialog-title">允许配件连接？</h2>
+        <p class="sj-alert-dialog-description">是否允许这个 USB 配件连接到此设备？</p>
+      </div>
+      <div class="sj-alert-dialog-footer">
+        <button class="sj-button sj-button--outline sj-button--md" data-dialog-close>不允许</button>
+        <button class="sj-button sj-button--default sj-button--md" data-dialog-close>允许</button>
+      </div>
+    </div>
+
+    <div class="sj-alert-dialog-content sj-alert-dialog-content--has-media" id="dialog-destructive" role="alertdialog" aria-modal="true" hidden>
+      <div class="sj-alert-dialog-header">
+        <div class="sj-alert-dialog-media sj-alert-dialog-media--destructive" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"></path>
+            <path d="M8 6V4h8v2"></path>
+            <path d="M19 6l-1 14H6L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+          </svg>
+        </div>
+        <h2 class="sj-alert-dialog-title">删除聊天？</h2>
+        <p class="sj-alert-dialog-description">删除后不可恢复。此操作会永久移除这段聊天记录。</p>
+      </div>
+      <div class="sj-alert-dialog-footer">
+        <button class="sj-button sj-button--outline sj-button--md" data-dialog-close>取消</button>
+        <button class="sj-button sj-button--destructive sj-button--md" data-dialog-close>删除</button>
+      </div>
+    </div>
+
+    <div class="sj-alert-dialog-content" id="dialog-rtl-basic" role="alertdialog" aria-modal="true" dir="rtl" hidden>
+      <div class="sj-alert-dialog-header">
+        <h2 class="sj-alert-dialog-title">هل أنت متأكد؟</h2>
+        <p class="sj-alert-dialog-description">لا يمكن التراجع عن هذا الإجراء. سيتم حذف الحساب نهائيًا.</p>
+      </div>
+      <div class="sj-alert-dialog-footer">
+        <button class="sj-button sj-button--outline sj-button--md" data-dialog-close>إلغاء</button>
+        <button class="sj-button sj-button--default sj-button--md" data-dialog-close>متابعة</button>
+      </div>
+    </div>
+
+    <div class="sj-alert-dialog-content sj-alert-dialog-content--sm" id="dialog-rtl-small" role="alertdialog" aria-modal="true" dir="rtl" hidden>
+      <div class="sj-alert-dialog-header">
+        <h2 class="sj-alert-dialog-title">السماح بالاتصال؟</h2>
+        <p class="sj-alert-dialog-description">هل تريد السماح لهذا الملحق بالاتصال بهذا الجهاز؟</p>
+      </div>
+      <div class="sj-alert-dialog-footer">
+        <button class="sj-button sj-button--outline sj-button--md" data-dialog-close>لا تسمح</button>
+        <button class="sj-button sj-button--default sj-button--md" data-dialog-close>السماح</button>
+      </div>
+    </div>
+
+    <script>
+      const overlay = document.querySelector("[data-dialog-overlay]");
+      const dialogs = Array.from(document.querySelectorAll(".sj-alert-dialog-content[id^='dialog-']"));
+
+      function closeDialogs() {
+        overlay.hidden = true;
+        dialogs.forEach((dialog) => {
+          dialog.hidden = true;
+        });
+      }
+
+      document.addEventListener("click", (event) => {
+        const openButton = event.target.closest("[data-dialog-open]");
+        if (openButton) {
+          closeDialogs();
+          const dialog = document.getElementById(`dialog-${openButton.dataset.dialogOpen}`);
+          if (dialog) {
+            overlay.hidden = false;
+            dialog.hidden = false;
+          }
+          return;
+        }
+
+        if (event.target.closest("[data-dialog-close]") || event.target === overlay) {
+          closeDialogs();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeDialogs();
+      });
+    </script>
+  </body>
+</html>

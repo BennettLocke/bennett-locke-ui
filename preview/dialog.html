@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>对话框组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="../css-components/input.css">
+    <link rel="stylesheet" href="../css-components/dialog.css?v=dialog-1">
+    <link rel="stylesheet" href="./page-shell.css?v=five-components-2">
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+    <style>
+      .dialog-demo-area { min-height: 236px; display: flex; align-items: center; justify-content: center; }
+      .dialog-stage { position: relative; width: 100%; height: 236px; overflow: hidden; border-radius: 14px; }
+      .dialog-stage .sj-dialog-overlay { position: absolute; display: block; }
+      .dialog-stage .sj-dialog-content { position: absolute; display: grid; width: 384px; max-width: calc(100% - 48px); }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航"><div class="sidebar-inner"><nav class="sidebar-group" aria-label="组件"></nav></div></aside>
+      <main class="content">
+        <header class="header"><h1 class="sj-text-page-title">对话框</h1><p class="sj-text-page-description">覆盖在主窗口上的窗口，让底层内容暂时不可交互。</p></header>
+        <nav class="tabs" aria-label="版本"><span class="sj-text-content-tab tab-active">Radix UI</span><span class="sj-text-content-tab">Base UI</span></nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--default" style="margin-top:16px;">
+            <div class="component-preview dialog-demo-area"><div class="sj-dialog js-dialog"><button class="sj-button sj-button--outline sj-button--md js-dialog-open">打开对话框</button><div class="sj-dialog-overlay js-dialog-close"></div><div class="sj-dialog-content"><button class="sj-dialog-close js-dialog-close">×</button><div class="sj-dialog-header"><h4 class="sj-dialog-title">编辑资料</h4><p class="sj-dialog-description">这里会保存你的资料信息。</p></div><div class="sj-dialog-body"><div class="sj-dialog-form-row"><label class="sj-dialog-form-label">姓名</label><input class="sj-input" value="Pedro Duarte"></div></div><div class="sj-dialog-footer"><button class="sj-button sj-button--outline sj-button--md js-dialog-close">取消</button><button class="sj-button sj-button--md js-dialog-close">保存</button></div></div></div></div>
+            <div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;Dialog&gt;&lt;DialogTrigger&gt;打开对话框&lt;/DialogTrigger&gt;&lt;DialogContent&gt;...&lt;/DialogContent&gt;&lt;/Dialog&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="install-title"><h2 id="install-title" class="sj-text-section-title">安装</h2><div class="install-card" style="margin-top:16px;"><div class="install-tabs"><span class="install-tab-active">pnpm</span><span>npm</span><span>yarn</span><span>bun</span></div><code class="command-line">pnpm dlx shadcn@latest add dialog</code></div></section>
+        <section class="section" aria-labelledby="usage-title"><h2 id="usage-title" class="sj-text-section-title">用法</h2><div class="usage-card" style="margin-top:16px;"><code class="command-line">import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"</code><code class="command-line">&lt;Dialog&gt;&lt;DialogTrigger&gt;打开&lt;/DialogTrigger&gt;&lt;DialogContent&gt;...&lt;/DialogContent&gt;&lt;/Dialog&gt;</code></div></section>
+        <section class="section" aria-labelledby="composition-title"><h2 id="composition-title" class="sj-text-section-title">组合</h2><div class="composition-card" style="margin-top:16px;"><code class="command-line">Dialog</code><code class="command-line">├── DialogTrigger</code><code class="command-line">└── DialogContent</code><code class="command-line">    ├── DialogHeader</code><code class="command-line">    │   ├── DialogTitle</code><code class="command-line">    │   └── DialogDescription</code><code class="command-line">    └── DialogFooter</code></div></section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article><h3 class="example-title">自定义关闭按钮</h3><p class="example-description">用自己的按钮替换默认关闭控件。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview"><div class="dialog-stage"><div class="sj-dialog-overlay"></div><div class="sj-dialog-content"><button class="sj-dialog-close">×</button><div class="sj-dialog-header"><h4 class="sj-dialog-title">分享链接</h4><p class="sj-dialog-description">任何拥有链接的人都可以查看此文件。</p></div><div class="sj-dialog-body"><input class="sj-input" value="https://example.com/share/abc"></div><div class="sj-dialog-footer"><button class="sj-button sj-button--outline sj-button--md">复制链接</button></div></div></div></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;DialogClose asChild&gt;&lt;Button&gt;复制链接&lt;/Button&gt;&lt;/DialogClose&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+            <article><h3 class="example-title">无关闭按钮</h3><p class="example-description">使用 showCloseButton=false 隐藏关闭按钮。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview"><div class="dialog-stage"><div class="sj-dialog-overlay"></div><div class="sj-dialog-content"><div class="sj-dialog-header"><h4 class="sj-dialog-title">没有关闭按钮</h4><p class="sj-dialog-description">用户必须使用底部操作按钮离开这个对话框。</p></div><div class="sj-dialog-footer"><button class="sj-button sj-button--outline sj-button--md">取消</button><button class="sj-button sj-button--md">继续</button></div></div></div></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;DialogContent showCloseButton={false}&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+            <article><h3 class="example-title">固定底部</h3><p class="example-description">内容滚动时让操作按钮保持可见。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview"><div class="dialog-stage"><div class="sj-dialog-overlay"></div><div class="sj-dialog-content sj-dialog-content--sticky"><button class="sj-dialog-close">×</button><div class="sj-dialog-header"><h4 class="sj-dialog-title">固定底部</h4><p class="sj-dialog-description">底部操作区域保持在对话框底部。</p></div><div class="sj-dialog-body"><p class="sj-dialog-description">这里可以放较长的表单内容。</p></div><div class="sj-dialog-footer"><button class="sj-button sj-button--outline sj-button--md">取消</button><button class="sj-button sj-button--md">保存</button></div></div></div></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;DialogFooter className="sticky bottom-0"&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+            <article><h3 class="example-title">可滚动内容</h3><p class="example-description">长内容滚动，标题保持在视图内。</p><div class="component-card component-card--default" style="margin-top:16px;"><div class="component-preview"><div class="dialog-stage"><div class="sj-dialog-overlay"></div><div class="sj-dialog-content sj-dialog-content--scroll"><button class="sj-dialog-close">×</button><div class="sj-dialog-header"><h4 class="sj-dialog-title">服务条款</h4><p class="sj-dialog-description">请阅读以下内容后继续。</p></div><div class="sj-dialog-scroll-area"><p class="sj-dialog-description">这些条款描述了你的权限、限制和数据处理方式。内容较长时只滚动正文区域，不影响头部和底部操作。</p><p class="sj-dialog-description">你可以在设置里随时重新查看这些条款。</p></div><div class="sj-dialog-footer"><button class="sj-button sj-button--md">同意</button></div></div></div></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;ScrollArea&gt;...&lt;/ScrollArea&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div></article>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      document.addEventListener("click", (event) => {
+        const open = event.target.closest(".js-dialog-open");
+        const close = event.target.closest(".js-dialog-close");
+        if (open) open.closest(".js-dialog").classList.add("is-open");
+        if (close) close.closest(".js-dialog").classList.remove("is-open");
+      });
+    </script>
+  </body>
+</html>

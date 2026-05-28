@@ -1,0 +1,466 @@
+:root {
+  --sj-settings-page-background: #f4f4f5;
+  --sj-settings-page-surface: #ffffff;
+  --sj-settings-page-foreground: #18181b;
+  --sj-settings-page-muted: #71717a;
+  --sj-settings-page-soft: #f4f4f5;
+  --sj-settings-page-border: #e4e4e7;
+}
+
+.sj-settings-page {
+  box-sizing: border-box;
+  width: 390px;
+  min-height: 812px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--sj-settings-page-background);
+  color: var(--sj-settings-page-foreground);
+  font-family: var(--sj-font-sans);
+  letter-spacing: 0;
+}
+
+.sj-settings-page *,
+.sj-settings-page *::before,
+.sj-settings-page *::after {
+  box-sizing: border-box;
+}
+
+.sj-settings-page__nav {
+  position: relative;
+  height: 105px;
+  flex: none;
+  background: var(--sj-settings-page-surface);
+  border-bottom: 1px solid var(--sj-settings-page-border);
+}
+
+.sj-settings-page__back {
+  position: absolute;
+  left: 12px;
+  top: 51px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.sj-settings-page__back::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  border-left: 2px solid var(--sj-settings-page-foreground);
+  border-bottom: 2px solid var(--sj-settings-page-foreground);
+  transform: rotate(45deg);
+}
+
+.sj-settings-page__nav-title {
+  position: absolute;
+  left: 88px;
+  right: 88px;
+  top: 58px;
+  overflow: hidden;
+  color: var(--sj-settings-page-foreground);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sj-settings-page__body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 12px;
+  padding-bottom: 28px;
+  scrollbar-width: none;
+}
+
+.sj-settings-page__body::-webkit-scrollbar {
+  display: none;
+}
+
+.sj-settings-page__summary,
+.sj-settings-page__section {
+  border: 1px solid var(--sj-settings-page-border);
+  border-radius: 14px;
+  background: var(--sj-settings-page-surface);
+  box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.04);
+}
+
+.sj-settings-page__summary {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+}
+
+.sj-settings-page__summary-title {
+  color: var(--sj-settings-page-foreground);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 750;
+}
+
+.sj-settings-page__summary-text {
+  margin: 0;
+  color: var(--sj-settings-page-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.sj-settings-page__section {
+  overflow: hidden;
+}
+
+.sj-settings-page__password-panel {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--sj-settings-page-border);
+  border-radius: 14px;
+  background: var(--sj-settings-page-surface);
+  box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.04);
+}
+
+.sj-settings-page__password-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sj-settings-page__password-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.sj-settings-page__password-title {
+  color: var(--sj-settings-page-foreground);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 800;
+}
+
+.sj-settings-page__password-text,
+.sj-settings-page__field-label {
+  color: var(--sj-settings-page-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.sj-settings-page__password-close {
+  height: 30px;
+  min-width: 56px;
+  padding: 0 12px;
+  border: 1px solid var(--sj-settings-page-border);
+  border-radius: 999px;
+  background: var(--sj-settings-page-surface);
+  color: var(--sj-settings-page-foreground);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 750;
+  appearance: none;
+}
+
+.sj-settings-page__password-close::after {
+  border: 0;
+}
+
+.sj-settings-page__field {
+  display: grid;
+  gap: 6px;
+}
+
+.sj-settings-page__field-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--sj-settings-page-border);
+  border-radius: 12px;
+  background: var(--sj-settings-page-surface);
+  color: var(--sj-settings-page-foreground);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 650;
+  outline: none;
+}
+
+.sj-settings-page__field-input::placeholder,
+.sj-settings-page__field-placeholder {
+  color: #a1a1aa;
+}
+
+.sj-settings-page__password-error {
+  color: #b91c1c;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 650;
+}
+
+.sj-settings-page__password-submit {
+  height: 42px;
+  width: 100%;
+  border: 1px solid var(--sj-settings-page-foreground);
+  border-radius: 999px;
+  background: var(--sj-settings-page-foreground);
+  color: var(--sj-settings-page-surface);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 800;
+  appearance: none;
+}
+
+.sj-settings-page__password-submit::after {
+  border: 0;
+}
+
+.sj-settings-page__password-submit:disabled {
+  opacity: 0.6;
+}
+
+.sj-settings-page__section-title {
+  display: block;
+  padding: 12px 12px 6px;
+  color: var(--sj-settings-page-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+.sj-settings-page__item {
+  min-height: 58px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-top: 1px solid var(--sj-settings-page-border);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  appearance: none;
+}
+
+.sj-settings-page__item::after {
+  border: 0;
+}
+
+.sj-settings-page__item.is-static {
+  pointer-events: none;
+}
+
+.sj-settings-page__icon {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: var(--sj-settings-page-soft);
+}
+
+.sj-settings-page__icon::before,
+.sj-settings-page__icon::after {
+  content: "";
+  position: absolute;
+  border-color: var(--sj-settings-page-foreground);
+}
+
+.sj-settings-page__icon--phone::before {
+  left: 11px;
+  top: 7px;
+  width: 10px;
+  height: 18px;
+  border: 1.8px solid var(--sj-settings-page-foreground);
+  border-radius: 3px;
+}
+
+.sj-settings-page__icon--password::before {
+  left: 8px;
+  top: 15px;
+  width: 16px;
+  height: 10px;
+  border: 1.8px solid var(--sj-settings-page-foreground);
+  border-radius: 3px;
+}
+
+.sj-settings-page__icon--password::after {
+  left: 11px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border: 1.8px solid var(--sj-settings-page-foreground);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+.sj-settings-page__icon--wechat::before {
+  left: 7px;
+  top: 8px;
+  width: 18px;
+  height: 14px;
+  border: 1.8px solid var(--sj-settings-page-foreground);
+  border-radius: 999px;
+}
+
+.sj-settings-page__icon--contact::before {
+  left: 8px;
+  top: 8px;
+  width: 16px;
+  height: 13px;
+  border: 1.8px solid var(--sj-settings-page-foreground);
+  border-radius: 7px;
+}
+
+.sj-settings-page__icon--contact::after {
+  left: 13px;
+  top: 20px;
+  width: 6px;
+  height: 6px;
+  border-left: 1.8px solid var(--sj-settings-page-foreground);
+  border-bottom: 1.8px solid var(--sj-settings-page-foreground);
+  transform: skew(-18deg);
+}
+
+.sj-settings-page__icon--document::before {
+  left: 9px;
+  top: 6px;
+  width: 14px;
+  height: 20px;
+  border: 1.8px solid var(--sj-settings-page-foreground);
+  border-radius: 3px;
+}
+
+.sj-settings-page__icon--trash::before {
+  left: 9px;
+  top: 11px;
+  width: 14px;
+  height: 14px;
+  border: 1.8px solid var(--sj-settings-page-foreground);
+  border-radius: 3px;
+}
+
+.sj-settings-page__icon--trash::after {
+  left: 8px;
+  top: 8px;
+  width: 16px;
+  height: 2px;
+  border-top: 1.8px solid var(--sj-settings-page-foreground);
+}
+
+.sj-settings-page__icon--info::before {
+  left: 8px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  border: 1.8px solid var(--sj-settings-page-foreground);
+  border-radius: 999px;
+}
+
+.sj-settings-page__main {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: grid;
+  gap: 2px;
+}
+
+.sj-settings-page__label {
+  overflow: hidden;
+  color: var(--sj-settings-page-foreground);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sj-settings-page__description {
+  overflow: hidden;
+  color: var(--sj-settings-page-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sj-settings-page__value {
+  max-width: 118px;
+  overflow: hidden;
+  color: var(--sj-settings-page-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 650;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sj-settings-page__chevron {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.sj-settings-page__chevron::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid #a1a1aa;
+  border-right: 1.5px solid #a1a1aa;
+  transform: rotate(45deg);
+}
+
+.sj-settings-page__actions {
+  display: grid;
+  gap: 10px;
+}
+
+.sj-settings-page__logout,
+.sj-settings-page__login {
+  height: 42px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 750;
+  appearance: none;
+}
+
+.sj-settings-page__logout {
+  height: 42px;
+  border: 1px solid var(--sj-settings-page-border);
+  background: var(--sj-settings-page-surface);
+  color: var(--sj-settings-page-foreground);
+}
+
+.sj-settings-page__login {
+  border: 1px solid var(--sj-settings-page-foreground);
+  background: var(--sj-settings-page-foreground);
+  color: var(--sj-settings-page-surface);
+}

@@ -1,0 +1,128 @@
+:root {
+  --sj-dialog-background: #ffffff;
+  --sj-dialog-foreground: #18181b;
+  --sj-dialog-muted: #71717a;
+  --sj-dialog-border: #e4e4e7;
+  --sj-dialog-overlay: rgba(0, 0, 0, 0.45);
+  --sj-dialog-ring: rgba(24, 24, 27, 0.1);
+  --sj-dialog-scale: var(--sj-text-scale, 1);
+}
+
+.sj-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  background: var(--sj-dialog-overlay);
+}
+
+.sj-dialog-content {
+  box-sizing: border-box;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 51;
+  width: min(calc(100vw - 32px), calc(384px * var(--sj-dialog-scale)));
+  display: none;
+  gap: calc(16px * var(--sj-dialog-scale));
+  padding: calc(24px * var(--sj-dialog-scale));
+  border-radius: calc(12px * var(--sj-dialog-scale));
+  background: var(--sj-dialog-background);
+  color: var(--sj-dialog-foreground);
+  box-shadow: 0 0 0 1px var(--sj-dialog-ring), 0 20px 50px rgba(0, 0, 0, 0.22);
+  font-family: var(--sj-font-sans);
+  transform: translate(-50%, -50%);
+}
+
+.sj-dialog.is-open .sj-dialog-overlay,
+.sj-dialog.is-demo-open .sj-dialog-overlay,
+.sj-dialog.is-open .sj-dialog-content,
+.sj-dialog.is-demo-open .sj-dialog-content {
+  display: grid;
+}
+
+.sj-dialog-header {
+  display: grid;
+  gap: calc(6px * var(--sj-dialog-scale));
+}
+
+.sj-dialog-title {
+  margin: 0;
+  color: var(--sj-dialog-foreground);
+  font-size: calc(18px * var(--sj-dialog-scale));
+  line-height: calc(28px * var(--sj-dialog-scale));
+  font-weight: 600;
+}
+
+.sj-dialog-description {
+  margin: 0;
+  color: var(--sj-dialog-muted);
+  font-size: calc(14px * var(--sj-dialog-scale));
+  line-height: calc(20px * var(--sj-dialog-scale));
+  font-weight: 400;
+}
+
+.sj-dialog-body {
+  display: grid;
+  gap: calc(12px * var(--sj-dialog-scale));
+}
+
+.sj-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(8px * var(--sj-dialog-scale));
+}
+
+.sj-dialog-close {
+  position: absolute;
+  top: calc(16px * var(--sj-dialog-scale));
+  right: calc(16px * var(--sj-dialog-scale));
+  width: calc(24px * var(--sj-dialog-scale));
+  height: calc(24px * var(--sj-dialog-scale));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: calc(6px * var(--sj-dialog-scale));
+  background: transparent;
+  color: var(--sj-dialog-muted);
+  font-size: calc(16px * var(--sj-dialog-scale));
+}
+
+.sj-dialog-content--scroll {
+  max-height: min(560px, calc(100vh - 48px));
+  overflow: hidden;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.sj-dialog-scroll-area {
+  min-height: 0;
+  overflow: auto;
+  padding-right: calc(8px * var(--sj-dialog-scale));
+}
+
+.sj-dialog-content--sticky .sj-dialog-footer {
+  margin: calc(8px * var(--sj-dialog-scale)) calc(-24px * var(--sj-dialog-scale)) calc(-24px * var(--sj-dialog-scale));
+  padding: calc(16px * var(--sj-dialog-scale)) calc(24px * var(--sj-dialog-scale));
+  border-top: 1px solid var(--sj-dialog-border);
+}
+
+.sj-dialog-form-row {
+  display: grid;
+  gap: calc(6px * var(--sj-dialog-scale));
+}
+
+.sj-dialog-form-label {
+  color: var(--sj-dialog-foreground);
+  font-size: calc(14px * var(--sj-dialog-scale));
+  line-height: calc(20px * var(--sj-dialog-scale));
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .sj-dialog-footer {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+}

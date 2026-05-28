@@ -1,0 +1,150 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>复选框组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="./page-shell.css?v=five-components-2">
+    <link rel="stylesheet" href="../css-components/checkbox.css?v=checkbox-left-align-1">
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+</head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件">
+            <p class="sj-text-sidebar-label">组件</p>
+            <a class="sj-text-sidebar-item" href="./text.html">文字</a>
+            <a class="sj-text-sidebar-item" href="./button.html">按钮</a>
+            <a class="sj-text-sidebar-item" href="./alert.html">警报</a>
+            <a class="sj-text-sidebar-item" href="./alert-dialog.html">警报对话</a>
+            <a class="sj-text-sidebar-item" href="./badge.html">徽章</a>
+            <a class="sj-text-sidebar-item" href="./breadcrumb.html">面包屑</a>
+            <a class="sj-text-sidebar-item" href="./aspect-ratio.html">宽高比</a>
+            <a class="sj-text-sidebar-item" href="./avatar.html">头像</a>
+            <a class="sj-text-sidebar-item" href="./button-group.html">按钮组</a>
+            <a class="sj-text-sidebar-item" href="./calendar.html">日历</a>
+            <a class="sj-text-sidebar-item" href="./card.html">卡片</a>
+            <a class="sj-text-sidebar-item" href="./carousel.html">轮播</a>
+            <a class="sj-text-sidebar-item" href="./chart.html">图表</a>
+            <a class="sj-text-sidebar-item is-active" href="./checkbox.html">复选框</a>
+            <a class="sj-text-sidebar-item" href="./collapsible.html">可折叠</a>
+            <a class="sj-text-sidebar-item" href="./combobox.html">组合框</a>
+            <a class="sj-text-sidebar-item" href="./command.html">命令面板</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">复选框</h1>
+          <p class="sj-text-page-description">允许用户在选中和未选中之间切换的控件。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">Radix UI</span>
+          <span class="sj-text-content-tab">Base UI</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--default" style="margin-top: 16px;">
+            <div class="component-preview">
+              <div class="sj-checkbox-demo-group">
+                <label class="sj-checkbox-field">
+                  <button class="sj-checkbox" aria-checked="false"></button>
+                  <span class="sj-checkbox-field__label">接受条款和条件</span>
+                </label>
+                <label class="sj-checkbox-field">
+                  <button class="sj-checkbox is-checked" aria-checked="true"><span class="sj-checkbox__indicator"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="m5 12 5 5L20 7"></path></svg></span></button>
+                  <span class="sj-checkbox-field__content">
+                    <span class="sj-checkbox-field__label">接受条款和条件</span>
+                    <span class="sj-checkbox-field__description">点击此复选框即表示你同意相关条款。</span>
+                  </span>
+                </label>
+                <label class="sj-checkbox-field is-disabled">
+                  <button class="sj-checkbox is-disabled" disabled aria-checked="false"></button>
+                  <span class="sj-checkbox-field__label">启用通知</span>
+                </label>
+                <label class="sj-checkbox-card-field">
+                  <button class="sj-checkbox" aria-checked="false"></button>
+                  <span class="sj-checkbox-field__content">
+                    <span class="sj-checkbox-field__label">启用通知</span>
+                    <span class="sj-checkbox-field__description">你可以随时启用或禁用通知。</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+            <div class="component-code"><div class="code-row"><span class="code-number">1</span><code>import { Checkbox } from "@/components/ui/checkbox"</code></div><div class="code-row"><span class="code-number">2</span><code>&lt;Checkbox defaultChecked /&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="install-title">
+          <h2 id="install-title" class="sj-text-section-title">安装</h2>
+          <div class="install-card" style="margin-top: 16px;"><div class="install-tabs"><span class="install-tab-active">pnpm</span><span>npm</span><span>yarn</span><span>bun</span></div><code class="command-line">pnpm dlx shadcn@latest add checkbox</code></div>
+        </section>
+
+        <section class="section" aria-labelledby="usage-title">
+          <h2 id="usage-title" class="sj-text-section-title">用法</h2>
+          <div class="usage-card" style="margin-top: 16px;"><code class="command-line">import { Checkbox } from "@/components/ui/checkbox"</code><code class="command-line">&lt;Checkbox /&gt;</code></div>
+        </section>
+
+        <section class="section" aria-labelledby="state-title">
+          <h2 id="state-title" class="sj-text-section-title">选中状态</h2>
+          <p class="section-copy">使用 defaultChecked 创建非受控复选框，或使用 checked 和 onCheckedChange 控制状态。</p>
+          <div class="usage-card" style="margin-top: 16px;"><code class="command-line">&lt;Checkbox checked={checked} onCheckedChange={setChecked} /&gt;</code></div>
+        </section>
+
+        <section class="section" aria-labelledby="invalid-title">
+          <h2 id="invalid-title" class="sj-text-section-title">无效状态</h2>
+          <p class="section-copy">在复选框上设置 aria-invalid，并在字段容器上设置 data-invalid 显示错误样式。</p>
+          <div class="component-card component-card--default" style="margin-top: 16px;"><div class="component-preview"><label class="sj-checkbox-field is-invalid"><button class="sj-checkbox is-invalid" aria-invalid="true"></button><span class="sj-checkbox-field__label">接受条款和条件</span></label></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;Field data-invalid&gt;&lt;Checkbox aria-invalid /&gt;&lt;/Field&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div>
+        </section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article>
+              <h3 class="example-title">基础</h3>
+              <p class="example-description">将复选框和 Field、FieldLabel 配对以获得正确布局和标签。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;"><div class="component-preview"><label class="sj-checkbox-field"><button class="sj-checkbox"></button><span class="sj-checkbox-field__label">接受条款和条件</span></label></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;Field&gt;&lt;Checkbox /&gt;&lt;FieldLabel&gt;接受条款和条件&lt;/FieldLabel&gt;&lt;/Field&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div>
+            </article>
+
+            <article>
+              <h3 class="example-title">描述</h3>
+              <p class="example-description">使用 FieldContent 和 FieldDescription 显示辅助说明。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;"><div class="component-preview"><label class="sj-checkbox-field"><button class="sj-checkbox is-checked"><span class="sj-checkbox__indicator"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="m5 12 5 5L20 7"></path></svg></span></button><span class="sj-checkbox-field__content"><span class="sj-checkbox-field__label">接受条款和条件</span><span class="sj-checkbox-field__description">点击此复选框即表示你同意条款和条件。</span></span></label></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;FieldContent&gt;&lt;FieldLabel /&gt;&lt;FieldDescription /&gt;&lt;/FieldContent&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div>
+            </article>
+
+            <article>
+              <h3 class="example-title">禁用</h3>
+              <p class="example-description">使用 disabled 防止交互，并在 Field 上添加 data-disabled。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;"><div class="component-preview"><label class="sj-checkbox-field is-disabled"><button class="sj-checkbox is-disabled" disabled></button><span class="sj-checkbox-field__label">启用通知</span></label></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;Field data-disabled&gt;&lt;Checkbox disabled /&gt;&lt;/Field&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div>
+            </article>
+
+            <article>
+              <h3 class="example-title">分组</h3>
+              <p class="example-description">使用多个字段创建复选框列表。</p>
+              <div class="component-card component-card--tall" style="margin-top: 16px;"><div class="component-preview"><div class="sj-checkbox-group"><div class="sj-checkbox-group__header"><div class="sj-checkbox-group__title">在桌面上显示这些项目：</div><div class="sj-checkbox-group__description">选择要显示在桌面上的项目。</div></div><label class="sj-checkbox-field"><button class="sj-checkbox"></button><span class="sj-checkbox-field__label">硬盘</span></label><label class="sj-checkbox-field"><button class="sj-checkbox"></button><span class="sj-checkbox-field__label">外置磁盘</span></label><label class="sj-checkbox-field"><button class="sj-checkbox"></button><span class="sj-checkbox-field__label">CD、DVD 和 iPod</span></label><label class="sj-checkbox-field"><button class="sj-checkbox"></button><span class="sj-checkbox-field__label">已连接服务器</span></label></div></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;FieldGroup&gt;&lt;Field&gt;&lt;Checkbox /&gt;&lt;FieldLabel /&gt;&lt;/Field&gt;&lt;/FieldGroup&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div>
+            </article>
+
+            <article>
+              <h3 class="example-title">表格</h3>
+              <p class="example-description">在表格行选择中使用复选框。</p>
+              <div class="component-card component-card--tall" style="margin-top: 16px;"><div class="component-preview"><table class="sj-checkbox-table"><thead><tr><th><button class="sj-checkbox"></button></th><th>姓名</th><th>邮箱</th><th>角色</th></tr></thead><tbody><tr><td><button class="sj-checkbox is-checked"><span class="sj-checkbox__indicator"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="m5 12 5 5L20 7"></path></svg></span></button></td><td>Sarah Chen</td><td>sarah.chen@example.com</td><td>Admin</td></tr><tr><td><button class="sj-checkbox"></button></td><td>Marcus Rodriguez</td><td>marcus@example.com</td><td>User</td></tr><tr><td><button class="sj-checkbox"></button></td><td>Priya Patel</td><td>priya@example.com</td><td>User</td></tr></tbody></table></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;Table&gt;&lt;Checkbox checked={row.getIsSelected()} /&gt;&lt;/Table&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="rtl-title">
+          <h2 id="rtl-title" class="sj-text-section-title">RTL</h2>
+          <p class="section-copy">RTL 下复选框和文字顺序跟随方向。</p>
+          <div class="component-card component-card--rtl" style="margin-top: 16px;"><div class="rtl-header"><span class="rtl-select">方向：RTL</span><span class="sj-text-body">阿拉伯语</span></div><div class="component-preview" dir="rtl"><div class="demo-stack" style="align-items: start;"><label class="sj-checkbox-field"><button class="sj-checkbox is-checked"><span class="sj-checkbox__indicator"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="m5 12 5 5L20 7"></path></svg></span></button><span class="sj-checkbox-field__content"><span class="sj-checkbox-field__label">قبول الشروط والأحكام</span><span class="sj-checkbox-field__description">بالنقر على هذا المربع، فإنك توافق على الشروط.</span></span></label><label class="sj-checkbox-field is-disabled"><button class="sj-checkbox is-disabled" disabled></button><span class="sj-checkbox-field__content"><span class="sj-checkbox-field__label">تفعيل الإشعارات</span><span class="sj-checkbox-field__description">يمكنك تفعيل أو إلغاء تفعيل الإشعارات في أي وقت.</span></span></label></div></div><div class="component-code"><div class="code-row"><span class="code-number">1</span><code>&lt;div dir="rtl"&gt;&lt;Checkbox /&gt;&lt;/div&gt;</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,205 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>底部操作栏组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="./page-shell.css">
+    <link rel="stylesheet" href="../css-components/bottom-action-bar.css">
+    <style>
+      .phone-frame {
+        width: 360px;
+        height: 520px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #e4e4e7;
+        border-radius: 28px;
+        background: #fafafa;
+      }
+
+      .phone-content {
+        display: grid;
+        gap: 12px;
+        padding: 24px 16px 96px;
+      }
+
+      .phone-card {
+        min-height: 86px;
+        border-radius: 14px;
+        background: #ffffff;
+        box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.1);
+      }
+
+      .phone-frame .sj-bottom-action-bar--fixed {
+        position: absolute;
+      }
+
+      .bar-demo {
+        width: 430px;
+        max-width: 100%;
+      }
+    </style>
+    <link rel="stylesheet" href="./preview-framework.css?v=nav-1">
+    <script src="./preview-framework.js?v=nav-1" defer></script>
+</head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件">
+            <p class="sj-text-sidebar-label">组件</p>
+            <a class="sj-text-sidebar-item" href="./text.html">文字</a>
+            <a class="sj-text-sidebar-item" href="./button.html">按钮</a>
+            <a class="sj-text-sidebar-item" href="./card.html">卡片</a>
+            <a class="sj-text-sidebar-item" href="./product-gallery.html">商品图库</a>
+            <a class="sj-text-sidebar-item" href="./product-param-list.html">商品参数</a>
+            <a class="sj-text-sidebar-item is-active" href="./bottom-action-bar.html">底部操作栏</a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">底部操作栏</h1>
+          <p class="sj-text-page-description">用于小程序商品详情页底部固定操作，包含安全区、说明文案和一组操作按钮。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">业务组件</span>
+          <span class="sj-text-content-tab">uni-app</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--tall" style="margin-top: 16px;">
+            <div class="component-preview">
+              <div class="phone-frame">
+                <div class="phone-content">
+                  <div class="phone-card"></div>
+                  <div class="phone-card"></div>
+                  <div class="phone-card"></div>
+                </div>
+                <div class="sj-bottom-action-bar sj-bottom-action-bar--fixed sj-bottom-action-bar--safe">
+                  <div class="sj-bottom-action-bar__inner">
+                    <div class="sj-bottom-action-bar__meta">
+                      <div class="sj-bottom-action-bar__title">岩韵礼盒</div>
+                      <div class="sj-bottom-action-bar__description">报价、打样、规格确认</div>
+                    </div>
+                    <div class="sj-bottom-action-bar__actions">
+                      <button class="sj-bottom-action-bar__button sj-bottom-action-bar__button--outline">返回分类</button>
+                      <button class="sj-bottom-action-bar__button">联系咨询</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>&lt;div class="sj-bottom-action-bar sj-bottom-action-bar--fixed"&gt;</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>  &lt;button class="sj-bottom-action-bar__button"&gt;联系咨询&lt;/button&gt;</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="usage-title">
+          <h2 id="usage-title" class="sj-text-section-title">用法</h2>
+          <div class="usage-card" style="margin-top: 16px;">
+            <code class="command-line">&lt;link rel="stylesheet" href="../css-components/bottom-action-bar.css"&gt;</code>
+            <code class="command-line">&lt;sj-bottom-action-bar title="岩韵礼盒" :actions="actions" /&gt;</code>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article>
+              <h3 class="example-title">静态</h3>
+              <p class="example-description">预览、卡片内嵌或非固定布局时使用静态模式。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="sj-bottom-action-bar sj-bottom-action-bar--static bar-demo">
+                    <div class="sj-bottom-action-bar__inner">
+                      <div class="sj-bottom-action-bar__meta">
+                        <div class="sj-bottom-action-bar__title">商品咨询</div>
+                        <div class="sj-bottom-action-bar__description">客户可直接联系业务确认。</div>
+                      </div>
+                      <div class="sj-bottom-action-bar__actions">
+                        <button class="sj-bottom-action-bar__button sj-bottom-action-bar__button--secondary">收藏</button>
+                        <button class="sj-bottom-action-bar__button">咨询</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;SjBottomActionBar :fixed="false" /&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">无说明文字</h3>
+              <p class="example-description">只有按钮时，操作区仍然保持统一高度。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="sj-bottom-action-bar sj-bottom-action-bar--static bar-demo">
+                    <div class="sj-bottom-action-bar__inner" style="grid-template-columns: 1fr;">
+                      <div class="sj-bottom-action-bar__actions" style="justify-content: stretch;">
+                        <button class="sj-bottom-action-bar__button sj-bottom-action-bar__button--outline" style="flex: 1;">返回分类</button>
+                        <button class="sj-bottom-action-bar__button" style="flex: 1;">联系咨询</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>&lt;SjBottomActionBar title="" description="" /&gt;</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">禁用状态</h3>
+              <p class="example-description">接口或业务条件不满足时，按钮使用禁用样式。</p>
+              <div class="component-card component-card--default" style="margin-top: 16px;">
+                <div class="component-preview">
+                  <div class="sj-bottom-action-bar sj-bottom-action-bar--static bar-demo">
+                    <div class="sj-bottom-action-bar__inner">
+                      <div class="sj-bottom-action-bar__meta">
+                        <div class="sj-bottom-action-bar__title">等待数据</div>
+                        <div class="sj-bottom-action-bar__description">商品信息加载完成后可操作。</div>
+                      </div>
+                      <div class="sj-bottom-action-bar__actions">
+                        <button class="sj-bottom-action-bar__button sj-bottom-action-bar__button--outline is-disabled" disabled>返回分类</button>
+                        <button class="sj-bottom-action-bar__button is-disabled" disabled>联系咨询</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="component-code">
+                  <div class="code-row"><span class="code-number">1</span><code>{ text: "联系咨询", disabled: true }</code></div>
+                  <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="api-title">
+          <h2 id="api-title" class="sj-text-section-title">API</h2>
+          <table class="api-table" style="margin-top: 16px;">
+            <thead><tr><th>Prop</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>actions</td><td>按钮数组，支持 text、variant、disabled。</td></tr>
+              <tr><td>fixed</td><td>是否固定在页面底部。</td></tr>
+              <tr><td>safeArea</td><td>是否处理小程序底部安全区。</td></tr>
+              <tr><td>maxWidth</td><td>内容最大宽度，默认 430px。</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

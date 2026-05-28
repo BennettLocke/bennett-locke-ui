@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>订单卡片组件</title>
+    <link rel="stylesheet" href="../css-components/text.css">
+    <link rel="stylesheet" href="../css-components/button.css">
+    <link rel="stylesheet" href="../css-components/order-card.css?v=library-organize-1">
+    <link rel="stylesheet" href="./page-shell.css?v=library-organize-1">
+    <link rel="stylesheet" href="./preview-framework.css?v=library-organize-1">
+    <script src="./preview-framework.js?v=library-organize-1" defer></script>
+    <style>
+      .order-card-demo {
+        width: 360px;
+        max-width: 100%;
+      }
+
+      .order-card-demo-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 360px));
+        gap: 20px;
+        justify-content: center;
+        align-items: start;
+      }
+
+      .order-card-preview {
+        align-items: flex-start;
+      }
+
+      @media (max-width: 900px) {
+        .order-card-demo-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <aside class="sidebar" aria-label="组件导航">
+        <div class="sidebar-inner">
+          <nav class="sidebar-group" aria-label="组件"></nav>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="header">
+          <h1 class="sj-text-page-title">订单卡片</h1>
+          <p class="sj-text-page-description">生产订单卡片，展示设计稿、客户信息、订单字段、进度状态和操作按钮。</p>
+        </header>
+
+        <nav class="tabs" aria-label="版本">
+          <span class="sj-text-content-tab tab-active">业务组件</span>
+          <span class="sj-text-content-tab">uni-app</span>
+        </nav>
+
+        <section class="section" aria-labelledby="effect-title">
+          <h2 id="effect-title" class="sj-text-section-title">效果</h2>
+          <div class="component-card component-card--tall" style="width: 100%; margin-top: 16px;">
+            <div class="component-preview order-card-preview">
+              <article class="sj-order-card order-card-demo">
+                <div class="sj-order-card__top">
+                  <div class="sj-order-card__badges">
+                    <span class="sj-order-card__badge sj-order-card__badge--code">WF20260525001</span>
+                    <span class="sj-order-card__status is-warning">已下单</span>
+                    <span class="sj-order-card__priority">加急</span>
+                  </div>
+                  <span class="sj-order-card__time">05-25 10:18</span>
+                </div>
+                <div class="sj-order-card__design">
+                  <span class="sj-order-card__design-placeholder">设计稿预览</span>
+                  <span class="sj-order-card__design-caption">设计稿</span>
+                </div>
+                <div class="sj-order-card__field-grid">
+                  <div class="sj-order-card__field"><span class="sj-order-card__label">客户名称</span><span class="sj-order-card__value">齐唯茶业</span></div>
+                  <div class="sj-order-card__field"><span class="sj-order-card__label">商品名称</span><span class="sj-order-card__value">【锦程】半斤礼盒</span></div>
+                  <div class="sj-order-card__field"><span class="sj-order-card__label">商品颜色</span><span class="sj-order-card__value">红色 / 黄色</span></div>
+                  <div class="sj-order-card__field"><span class="sj-order-card__label">订单数量</span><span class="sj-order-card__value">120 套</span></div>
+                  <div class="sj-order-card__field"><span class="sj-order-card__label">是否丝印</span><span class="sj-order-card__value">是</span></div>
+                  <div class="sj-order-card__field"><span class="sj-order-card__label">下单时间</span><span class="sj-order-card__value">2026-05-25</span></div>
+                </div>
+                <div class="sj-order-card__flow">
+                  <span class="sj-order-card__flow-step is-active is-current"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">已下单</span></span>
+                  <span class="sj-order-card__flow-step"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">待制作</span></span>
+                  <span class="sj-order-card__flow-step"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">制作完成</span></span>
+                  <span class="sj-order-card__flow-step"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">待配送</span></span>
+                  <span class="sj-order-card__flow-step"><span class="sj-order-card__flow-line"></span><span class="sj-order-card__flow-label">已完成</span></span>
+                </div>
+                <p class="sj-order-card__remark">备注：设计稿确认后即可开始制作。</p>
+                <div class="sj-order-card__actions">
+                  <button class="sj-order-card__action sj-order-card__action--primary">查看设计稿</button>
+                  <button class="sj-order-card__action">制作完成</button>
+                  <button class="sj-order-card__action">配送完成</button>
+                  <button class="sj-order-card__action sj-order-card__action--ghost">编辑</button>
+                </div>
+              </article>
+            </div>
+            <div class="component-code">
+              <div class="code-row"><span class="code-number">1</span><code>&lt;sj-order-card :order="order" :can-edit="true" /&gt;</code></div>
+              <div class="code-row"><span class="code-number">2</span><code>@detail="openDesign" @make-done="markMade" @delivery-done="markDelivered"</code></div>
+              <button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="examples-title">
+          <h2 id="examples-title" class="sj-text-section-title">示例</h2>
+          <div class="example-stack">
+            <article>
+              <h3 class="example-title">待制作</h3>
+              <p class="example-description">订单刚创建或等待生产时显示待制作进度。</p>
+              <div class="component-card component-card--tall" style="width: 100%; margin-top: 16px;">
+                <div class="component-preview order-card-preview">
+                  <article class="sj-order-card order-card-demo">
+                    <div class="sj-order-card__top"><div class="sj-order-card__badges"><span class="sj-order-card__badge sj-order-card__badge--code">WF20260525001</span><span class="sj-order-card__status is-warning">待制作</span></div><span class="sj-order-card__time">05-25 10:18</span></div>
+                    <div class="sj-order-card__design"><span class="sj-order-card__design-placeholder">设计稿预览</span><span class="sj-order-card__design-caption">设计稿</span></div>
+                    <div class="sj-order-card__field-grid"><div class="sj-order-card__field"><span class="sj-order-card__label">客户名称</span><span class="sj-order-card__value">齐唯茶业</span></div><div class="sj-order-card__field"><span class="sj-order-card__label">商品名称</span><span class="sj-order-card__value">【锦程】半斤礼盒</span></div><div class="sj-order-card__field"><span class="sj-order-card__label">商品颜色</span><span class="sj-order-card__value">红色</span></div><div class="sj-order-card__field"><span class="sj-order-card__label">订单数量</span><span class="sj-order-card__value">120 套</span></div></div>
+                    <div class="sj-order-card__actions"><button class="sj-order-card__action sj-order-card__action--primary">查看设计稿</button><button class="sj-order-card__action">制作完成</button></div>
+                  </article>
+                </div>
+                <div class="component-code"><div class="code-row"><span class="code-number">1</span><code>status_key: "pending_make"</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">待配送</h3>
+              <p class="example-description">制作完成后进入待配送状态。</p>
+              <div class="component-card component-card--tall" style="width: 100%; margin-top: 16px;">
+                <div class="component-preview order-card-preview">
+                  <article class="sj-order-card order-card-demo">
+                    <div class="sj-order-card__top"><div class="sj-order-card__badges"><span class="sj-order-card__badge sj-order-card__badge--code">WF20260524016</span><span class="sj-order-card__status is-warning">待配送</span></div><span class="sj-order-card__time">05-24 16:42</span></div>
+                    <div class="sj-order-card__design"><span class="sj-order-card__design-placeholder">暂无设计稿</span><span class="sj-order-card__design-caption">设计稿</span></div>
+                    <div class="sj-order-card__field-grid"><div class="sj-order-card__field"><span class="sj-order-card__label">客户名称</span><span class="sj-order-card__value">岩上茶空间</span></div><div class="sj-order-card__field"><span class="sj-order-card__label">商品名称</span><span class="sj-order-card__value">【赤壁】3小盒</span></div><div class="sj-order-card__field"><span class="sj-order-card__label">商品颜色</span><span class="sj-order-card__value">黑色</span></div><div class="sj-order-card__field"><span class="sj-order-card__label">订单数量</span><span class="sj-order-card__value">80 套</span></div></div>
+                    <div class="sj-order-card__actions"><button class="sj-order-card__action sj-order-card__action--primary">查看设计稿</button><button class="sj-order-card__action">配送完成</button></div>
+                  </article>
+                </div>
+                <div class="component-code"><div class="code-row"><span class="code-number">1</span><code>status_key: "pending_delivery"</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div>
+              </div>
+            </article>
+
+            <article>
+              <h3 class="example-title">已完成</h3>
+              <p class="example-description">订单完成后只保留查看入口。</p>
+              <div class="component-card component-card--tall" style="width: 100%; margin-top: 16px;">
+                <div class="component-preview order-card-preview">
+                  <article class="sj-order-card order-card-demo">
+                    <div class="sj-order-card__top"><div class="sj-order-card__badges"><span class="sj-order-card__badge sj-order-card__badge--code">WF20260523006</span><span class="sj-order-card__status is-done">已完成</span></div><span class="sj-order-card__time">05-23 09:20</span></div>
+                    <div class="sj-order-card__design"><span class="sj-order-card__design-placeholder">设计稿预览</span><span class="sj-order-card__design-caption">设计稿</span></div>
+                    <div class="sj-order-card__field-grid"><div class="sj-order-card__field"><span class="sj-order-card__label">客户名称</span><span class="sj-order-card__value">一叶茶社</span></div><div class="sj-order-card__field"><span class="sj-order-card__label">商品名称</span><span class="sj-order-card__value">泡袋外箱</span></div><div class="sj-order-card__field"><span class="sj-order-card__label">商品颜色</span><span class="sj-order-card__value">白色</span></div><div class="sj-order-card__field"><span class="sj-order-card__label">订单数量</span><span class="sj-order-card__value">300 个</span></div></div>
+                    <div class="sj-order-card__actions"><button class="sj-order-card__action sj-order-card__action--primary">查看设计稿</button></div>
+                  </article>
+                </div>
+                <div class="component-code"><div class="code-row"><span class="code-number">1</span><code>status_key: "done"</code></div><button class="sj-button sj-button--outline sj-button--md view-code">查看代码</button></div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
