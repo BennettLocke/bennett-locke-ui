@@ -1,0 +1,9 @@
+.git/
+.github/
+node_modules/
+dist/
+tests/
+*.log
+Thumbs.db
+.DS_Store
+组件库重做工作规范.md
