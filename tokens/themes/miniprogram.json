@@ -1,0 +1,98 @@
+{
+  "$schemaVersion": "1.0",
+  "meta": {
+    "id": "miniprogram",
+    "name": "小程序",
+    "layer": "L2",
+    "extends": "../base.json",
+    "description": "茶叶礼盒/泡袋展示与下单：纯白极浅画布衬托实物图、纯黑主交互、朱红 #c9352b 仅作价格与促销点缀、触控热区 >= 44px / 88rpx"
+  },
+  "units": {
+    "designWidthRpx": 750,
+    "pxToRpxRatio": 2
+  },
+  "accentPolicy": {
+    "priceColor": "#c9352b",
+    "allowedUsages": ["price", "promotion-badge", "discount-tag"],
+    "forbiddenUsages": ["primary-button", "nav-active", "body-text", "card-border"]
+  },
+  "tokens": {
+    "color": {
+      "page": "{color.neutral.50}",
+      "surface": "{color.neutral.0}",
+      "surfaceSubtle": "{color.neutral.100}",
+      "foreground": "{color.neutral.900}",
+      "heading": "{color.neutral.950}",
+      "textSecondary": "{color.neutral.600}",
+      "muted": "{color.neutral.500}",
+      "textFaint": "{color.neutral.400}",
+      "border": "{color.neutral.200}",
+      "borderStrong": "{color.neutral.300}",
+      "primary": "{color.neutral.900}",
+      "primaryHover": "{color.neutral.800}",
+      "primaryForeground": "{color.neutral.50}",
+      "price": "#c9352b",
+      "promoSoft": "#fdf2f2",
+      "promoBorder": "#f8d4d2",
+      "promoForeground": "#c9352b",
+      "success": "{color.semantic.success.main}",
+      "successSoft": "{color.semantic.success.soft}",
+      "successBorder": "{color.semantic.success.border}",
+      "successForeground": "{color.semantic.success.foreground}",
+      "warning": "{color.semantic.warning.main}",
+      "warningSoft": "{color.semantic.warning.soft}",
+      "warningBorder": "{color.semantic.warning.border}",
+      "warningForeground": "{color.semantic.warning.foreground}",
+      "danger": "{color.semantic.danger.main}",
+      "dangerSoft": "{color.semantic.danger.soft}",
+      "dangerBorder": "{color.semantic.danger.border}",
+      "dangerForeground": "{color.semantic.danger.foreground}",
+      "info": "{color.semantic.info.main}",
+      "infoSoft": "{color.semantic.info.soft}",
+      "infoBorder": "{color.semantic.info.border}",
+      "infoForeground": "{color.semantic.info.foreground}"
+    },
+    "typography": {
+      "fontSans": "{font.family.sans}",
+      "fontMono": "{font.family.mono}"
+    },
+    "metricsPx": {
+      "touchTarget": 44,
+      "buttonHeight": 44,
+      "buttonHeightSm": 36,
+      "inputHeight": 44,
+      "bottomBarHeight": 56,
+      "tabbarHeight": 52,
+      "radiusSm": 6,
+      "radiusMd": 10,
+      "radiusLg": 14,
+      "spaceSm": 8,
+      "spaceMd": 12,
+      "spaceLg": 16,
+      "fontXs": 12,
+      "fontSm": 13,
+      "fontMd": 14,
+      "fontLg": 16,
+      "fontPrice": 20
+    },
+    "metricsRpx": {
+      "touchTarget": 88,
+      "buttonHeight": 88,
+      "buttonHeightSm": 72,
+      "inputHeight": 88,
+      "bottomBarHeight": 112,
+      "tabbarHeight": 104,
+      "radiusSm": 12,
+      "radiusMd": 20,
+      "radiusLg": 28,
+      "spaceSm": 16,
+      "spaceMd": 24,
+      "spaceLg": 32,
+      "fontXs": 24,
+      "fontSm": 26,
+      "fontMd": 28,
+      "fontLg": 32,
+      "fontPrice": 40
+    }
+  }
+}

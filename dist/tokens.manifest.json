@@ -1,0 +1,34 @@
+{
+  "name": "@bennett-locke/polaris-ui",
+  "version": "0.1.0",
+  "schemaVersion": "1.0",
+  "sources": [
+    "tokens/base.json",
+    "tokens/themes/admin.json",
+    "tokens/themes/miniprogram.json",
+    "tokens/themes/studio.json"
+  ],
+  "artifacts": {
+    "admin": {
+      "path": "dist/admin.tokens.css",
+      "format": "css",
+      "tokens": 65,
+      "bytes": 2349,
+      "sha256": "c02c92ac9068aec794b0863954a2827eb6643e59c240aa7e51c241279163ad04"
+    },
+    "miniprogram": {
+      "path": "dist/miniprogram.tokens.scss",
+      "format": "scss",
+      "tokens": 69,
+      "bytes": 4540,
+      "sha256": "19653f4d41a8ecafabcfe0ed8f95f3422260484347584b9eab01a24af112ce21"
+    },
+    "studio": {
+      "path": "dist/studio.tokens.json",
+      "format": "json",
+      "tokens": 62,
+      "bytes": 2245,
+      "sha256": "73adcee9d8307d0d981ec297f61b828027ebb2c859ca59e6a57c66aa682314ac"
+    }
+  }
+}

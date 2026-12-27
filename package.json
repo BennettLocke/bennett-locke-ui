@@ -2,7 +2,7 @@
   "name": "@bennett-locke/polaris-ui",
   "version": "0.1.0",
   "private": false,
-  "description": "Polaris AI Agent CSS and uni-app component library.",
+  "description": "Minimal single-source design tokens and three-platform UI baseline for Siji Packaging (Admin, Mini Program, Siji Studio).",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -14,19 +14,28 @@
     "url": "https://github.com/BennettLocke/bennett-locke-ui/issues"
   },
   "files": [
-    "css-components",
-    "uni-app-components",
+    "tokens",
+    "dist",
+    "scripts",
     "preview",
+    "UI_SPEC.md",
     "README.md",
     "CHANGELOG.md"
   ],
+  "exports": {
+    "./admin.css": "./dist/admin.tokens.css",
+    "./miniprogram.scss": "./dist/miniprogram.tokens.scss",
+    "./studio.json": "./dist/studio.tokens.json",
+    "./manifest.json": "./dist/tokens.manifest.json"
+  },
   "scripts": {
+    "build": "node scripts/build-tokens.mjs",
     "test": "node --test tests/*.test.mjs",
     "pack:dry": "npm pack --dry-run"
   },
   "sideEffects": [
-    "**/*.css",
-    "**/*.vue"
+    "dist/*.css",
+    "dist/*.scss"
   ],
   "publishConfig": {
     "access": "public"

@@ -1,105 +1,567 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>北极星组件库预览</title>
-    <link rel="stylesheet" href="../css-components/text.css">
-    <link rel="stylesheet" href="./page-shell.css?v=library-organize-1">
-    <link rel="stylesheet" href="./preview-framework.css?v=library-organize-1">
-    <script src="./preview-framework.js?v=library-organize-1" defer></script>
-  </head>
-  <body>
-    <div class="page">
-      <aside class="sidebar" aria-label="组件导航">
-        <div class="sidebar-inner">
-          <nav class="sidebar-group" aria-label="组件"></nav>
-        </div>
-      </aside>
-
-      <main class="content content--index">
-        <header class="header library-header">
-          <p class="sj-text-sidebar-label">组件库</p>
-          <h1 class="sj-text-page-title">北极星组件库</h1>
-          <p class="sj-text-page-description">CSS/HTML 预览、uni-app 组件本体、业务组件和小程序页面模板统一入口。</p>
-        </header>
-
-        <section class="library-stats" aria-label="组件库统计">
-          <div class="library-stat">
-            <span class="library-stat__value" data-component-total>0</span>
-            <span class="library-stat__label">组件与页面</span>
-          </div>
-          <div class="library-stat">
-            <span class="library-stat__value" data-component-groups>0</span>
-            <span class="library-stat__label">分类</span>
-          </div>
-          <div class="library-stat">
-            <span class="library-stat__value">3</span>
-            <span class="library-stat__label">CSS / uni-app / 预览</span>
-          </div>
-        </section>
-
-        <section class="section library-rules" aria-labelledby="rules-title">
-          <h2 id="rules-title" class="sj-text-section-title">整理规则</h2>
-          <div class="library-rule-grid" style="margin-top: 16px;">
-            <div class="library-rule">
-              <span class="library-rule__title">先本体</span>
-              <span class="library-rule__text">每个组件先有 CSS 和 uni-app 本体，再有预览页。</span>
-            </div>
-            <div class="library-rule">
-              <span class="library-rule__title">一页一组件</span>
-              <span class="library-rule__text">每个组件保留独立预览页，避免互相覆盖。</span>
-            </div>
-            <div class="library-rule">
-              <span class="library-rule__title">统一入口</span>
-              <span class="library-rule__text">首页和侧边导航共用同一份组件清单。</span>
-            </div>
-          </div>
-        </section>
-
-        <nav class="component-sections" aria-label="组件入口">
-          <noscript>
-            <a href="./text.html">文字</a>
-            <a href="./button.html">按钮</a>
-            <a href="./button-group.html">按钮组</a>
-            <a href="./input.html">输入框</a>
-            <a href="./label.html">标签</a>
-            <a href="./checkbox.html">复选框</a>
-            <a href="./separator.html">分隔线</a>
-            <a href="./skeleton.html">骨架屏</a>
-            <a href="./alert.html">警报</a>
-            <a href="./alert-dialog.html">警报对话</a>
-            <a href="./badge.html">徽章</a>
-            <a href="./avatar.html">头像</a>
-            <a href="./aspect-ratio.html">宽高比</a>
-            <a href="./breadcrumb.html">面包屑</a>
-            <a href="./card.html">卡片</a>
-            <a href="./carousel.html">轮播</a>
-            <a href="./calendar.html">日历</a>
-            <a href="./chart.html">图表</a>
-            <a href="./data-table.html">数据表格</a>
-            <a href="./collapsible.html">可折叠</a>
-            <a href="./combobox.html">组合框</a>
-            <a href="./command.html">命令面板</a>
-            <a href="./context-menu.html">上下文菜单</a>
-            <a href="./date-picker.html">日期选择器</a>
-            <a href="./dialog.html">对话框</a>
-            <a href="./drawer.html">抽屉</a>
-            <a href="./dropdown-menu.html">下拉菜单</a>
-            <a href="./product-gallery.html">商品图库</a>
-            <a href="./product-param-list.html">商品参数</a>
-            <a href="./category-product-card.html">分类商品卡</a>
-            <a href="./order-card.html">订单卡片</a>
-            <a href="./bottom-action-bar.html">底部操作栏</a>
-            <a href="./bottom-nav.html">底部导航</a>
-            <a href="./login-page.html">登录页</a>
-            <a href="./my-page.html">我的页面</a>
-            <a href="./search-page.html">搜索页</a>
-            <a href="./order-page.html">订单页</a>
-            <a href="./settings-page.html">设置页</a>
-          </noscript>
-        </nav>
-      </main>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bennett Locke UI · 三端设计基线预览</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg-page: #ffffff; --bg-surface: #ffffff; --bg-subtle: #fafafa; --bg-soft: #f4f4f5;
+    --fg: #18181b; --heading: #09090b; --text-2: #52525b; --muted: #71717a; --faint: #a1a1aa;
+    --border: #e4e4e7; --border-strong: #d4d4d8;
+    --primary: #18181b; --primary-hover: #27272a; --primary-fg: #fafafa;
+    --ok: #16a34a; --ok-bg: #dcfce7; --ok-bd: #bbf7d0; --ok-fg: #166534;
+    --warn: #d97706; --warn-bg: #fef3c7; --warn-bd: #fde68a; --warn-fg: #92400e;
+    --err: #dc2626; --err-bg: #fee2e2; --err-bd: #fecaca; --err-fg: #991b1b;
+    --info: #2563eb; --info-bg: #dbeafe; --info-bd: #bfdbfe; --info-fg: #1e40af;
+    --accent-price: #c9352b;
+    --font-sans: "PingFang SC", "PingFang TC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+    --ctl-h: 32px; --ctl-fs: 13px; --body-fs: 14px; --radius: 8px; --radius-sm: 6px;
+    --ring: 0 0 0 3px rgba(161, 161, 170, 0.35);
+    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+  body {
+    margin: 0; background: var(--bg-page); color: var(--fg); font-family: var(--font-sans);
+    font-size: var(--body-fs); line-height: 1.5; -webkit-font-smoothing: antialiased;
+    transition: background .15s ease, color .15s ease;
+  }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .num { font-variant-numeric: tabular-nums; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20; background: var(--bg-surface);
+    border-bottom: 1px solid var(--border); padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 24px; height: 24px; border-radius: 6px; background: var(--primary); color: var(--primary-fg);
+    display: grid; place-items: center; font-size: 12px; font-weight: 700;
+  }
+  .brand h1 { margin: 0; font-size: 15px; font-weight: 700; color: var(--heading); }
+  .brand span { font-size: 12px; color: var(--muted); }
+  .switcher {
+    display: inline-flex; padding: 3px; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--bg-subtle); gap: 2px;
+  }
+  .switcher button {
+    border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 13px;
+    font-weight: 500; padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: .12s;
+  }
+  .switcher button[aria-pressed="true"] { background: var(--primary); color: var(--primary-fg); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px; display: grid; gap: 32px; }
+  .hero {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .hero h2 { margin: 0 0 4px; font-size: 20px; color: var(--heading); }
+  .hero p { margin: 0; color: var(--muted); font-size: 13px; max-width: 720px; }
+  .meta-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--bg-subtle); color: var(--text-2);
+  }
+  section.block { display: grid; gap: 14px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .sec-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--heading); }
+  .sec-head small { color: var(--muted); font-size: 12px; }
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
+  .swatch {
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg-surface);
+  }
+  .swatch-color { height: 44px; border-bottom: 1px solid var(--border); }
+  .swatch-info { padding: 8px 10px; display: grid; gap: 2px; }
+  .swatch-info b { font-size: 12px; color: var(--heading); font-weight: 600; }
+  .swatch-info span { font-size: 11px; color: var(--muted); }
+  .contrast-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .contrast-card {
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .contrast-sample { font-size: 13px; font-weight: 600; }
+  .contrast-meta { text-align: right; font-size: 11px; }
+  .note-banner {
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px;
+    background: var(--bg-subtle); font-size: 12px; color: var(--text-2);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .panel {
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px;
+    background: var(--bg-surface); display: grid; gap: 12px; align-content: start;
+  }
+  .panel-title { font-size: 13px; font-weight: 700; color: var(--heading); margin: 0; }
+  .type-list { display: grid; gap: 8px; }
+  .type-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  }
+  .type-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    height: var(--ctl-h); padding: 0 12px; border-radius: var(--radius-sm); font: inherit;
+    font-size: var(--ctl-fs); font-weight: 500; cursor: pointer; display: inline-flex;
+    align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; transition: .12s;
+  }
+  .btn:focus-visible, .field:focus-visible { outline: none; box-shadow: var(--ring); }
+  .btn-primary { background: var(--primary); color: var(--primary-fg); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-outline { background: var(--bg-surface); color: var(--fg); border-color: var(--border-strong); }
+  .btn-outline:hover { background: var(--bg-subtle); }
+  .btn-secondary { background: var(--bg-soft); color: var(--fg); }
+  .btn-ghost { background: transparent; color: var(--fg); }
+  .btn-ghost:hover { background: var(--bg-soft); }
+  .btn-danger { background: var(--err); color: #ffffff; }
+  .btn[disabled] { opacity: .48; cursor: not-allowed; pointer-events: none; }
+  .spinner {
+    width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor;
+    border-right-color: transparent; animation: spin .7s linear infinite; display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .field-group { display: grid; gap: 4px; }
+  .field-group label { font-size: 12px; color: var(--text-2); font-weight: 500; }
+  .field {
+    height: var(--ctl-h); width: 100%; padding: 0 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--fg);
+    font: inherit; font-size: var(--ctl-fs);
+  }
+  .field.is-focus { box-shadow: var(--ring); border-color: var(--muted); }
+  .field.is-invalid { border-color: var(--err); }
+  .field[disabled] { background: var(--bg-soft); color: var(--muted); cursor: not-allowed; }
+  .err-hint { font-size: 11px; color: var(--err-fg); }
+  .badge {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; border: 1px solid var(--border);
+    background: var(--bg-subtle); color: var(--text-2);
+  }
+  .badge.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-fg); }
+  .badge.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-fg); }
+  .badge.err { background: var(--err-bg); border-color: var(--err-bd); color: var(--err-fg); }
+  .badge.info { background: var(--info-bg); border-color: var(--info-bd); color: var(--info-fg); }
+  table.data { width: 100%; border-collapse: collapse; font-size: var(--ctl-fs); }
+  table.data th, table.data td {
+    padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left;
+  }
+  table.data th { background: var(--bg-subtle); color: var(--muted); font-weight: 600; font-size: 12px; }
+  table.data td.r, table.data th.r { text-align: right; }
+  table.data tr:last-child td { border-bottom: 0; }
+  .alert {
+    padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .alert.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-fg); }
+  .alert.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-fg); }
+  .alert.err { background: var(--err-bg); border-color: var(--err-bd); color: var(--err-fg); }
+  .alert.info { background: var(--info-bg); border-color: var(--info-bd); color: var(--info-fg); }
+  .empty-box {
+    border: 1px dashed var(--border-strong); border-radius: var(--radius); padding: 18px;
+    text-align: center; color: var(--muted); font-size: 12px; display: grid; gap: 8px; justify-items: center;
+  }
+  .skel {
+    height: 12px; border-radius: 4px; background: var(--bg-soft); animation: pulse 1.4s ease infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+  .platform-bar {
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; background: var(--bg-subtle);
+  }
+  .mp-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+  }
+  .mp-price { color: var(--accent-price); font-size: 20px; font-weight: 700; }
+  .mp-promo {
+    background: #fdf2f2; color: var(--accent-price); border: 1px solid #f8d4d2;
+    font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+  }
+  .studio-inspector {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-size: 11px;
+  }
+  .studio-cell {
+    display: flex; align-items: center; justify-content: space-between; height: 26px; padding: 0 8px;
+    border: 1px solid var(--border); border-radius: 4px; background: var(--bg-surface);
+  }
+  .do-dont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .good-demo {
+    background: #ffffff; color: #18181b; border: 1px solid #e4e4e7; border-radius: 10px; padding: 16px;
+    display: grid; gap: 10px;
+  }
+  .good-row { display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #e4e4e7; font-size: 13px; }
+  .bad-demo {
+    background: #e5e7eb; color: #111827; border-radius: 14px; padding: 16px; display: grid; gap: 10px;
+  }
+  .bad-nest {
+    background: #f3f4f6; border-radius: 12px; padding: 10px; box-shadow: 0 10px 24px rgba(0,0,0,.14);
+  }
+  .bad-inner {
+    background: #ffffff; border-radius: 10px; padding: 10px; box-shadow: 0 4px 12px rgba(99,102,241,.25);
+    display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+  }
+  .bad-btn { background: #7c3aed; color: #fff; border: 0; border-radius: 999px; padding: 6px 14px; font-size: 12px; }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(9, 9, 11, 0.45); display: none;
+    align-items: center; justify-content: center; z-index: 70; padding: 16px;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    width: min(420px, 100%); background: var(--bg-surface); border: 1px solid var(--border);
+    border-radius: 12px; box-shadow: var(--shadow-pop); padding: 16px; display: grid; gap: 12px;
+  }
+  .drawer-overlay { justify-content: flex-end; padding: 0; }
+  .drawer {
+    width: min(340px, 90vw); height: 100%; background: var(--bg-surface); border-left: 1px solid var(--border);
+    padding: 18px; display: grid; align-content: start; gap: 12px; box-shadow: var(--shadow-pop);
+  }
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--primary);
+    color: var(--primary-fg); padding: 9px 14px; border-radius: 8px; font-size: 12px;
+    box-shadow: var(--shadow-pop); opacity: 0; pointer-events: none; transition: opacity .15s;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 820px) {
+    .grid-2, .do-dont, .form-grid, .studio-inspector { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">SJ</div>
+    <div>
+      <h1>Bennett Locke UI 设计基线</h1>
+      <span id="version-label">单源真相 · 零外部依赖静态预览</span>
     </div>
-  </body>
+  </div>
+  <div class="switcher" role="group" aria-label="三端主题切换">
+    <button type="button" data-theme="admin" aria-pressed="true">北极星后台</button>
+    <button type="button" data-theme="miniprogram" aria-pressed="false">小程序</button>
+    <button type="button" data-theme="studio" aria-pressed="false">肆界工作台</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h2 id="theme-title">北极星后台</h2>
+      <p id="theme-desc"></p>
+    </div>
+    <div class="meta-pills" id="theme-pills"></div>
+  </div>
+
+  <section class="block">
+    <div class="sec-head"><h3>1. 色板与 WCAG 对比度自检</h3><small>自动计算关键前景/背景对比度（AA 正文 ≥ 4.5:1）</small></div>
+    <div id="theme-note" class="note-banner"></div>
+    <div id="swatch-grid" class="swatch-grid"></div>
+    <div id="contrast-row" class="contrast-row"></div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><h3>2. 字阶与等宽数字样本</h3><small>中文字体栈 + tabular-nums 财务/规格对齐</small></div>
+    <div class="grid-2">
+      <div class="panel">
+        <p class="panel-title">中文字阶</p>
+        <div class="type-list">
+          <div class="type-row"><span style="font-size:22px;font-weight:700;color:var(--heading)">肆计包装供应链</span><span class="mono" style="font-size:11px;color:var(--muted)">22px / 700</span></div>
+          <div class="type-row"><span style="font-size:16px;font-weight:600;color:var(--heading)">大红袍礼盒库存总览</span><span class="mono" style="font-size:11px;color:var(--muted)">16px / 600</span></div>
+          <div class="type-row"><span style="font-size:14px">标准正文与表单标签（行高 22px）</span><span class="mono" style="font-size:11px;color:var(--muted)">14px / 400</span></div>
+          <div class="type-row"><span style="font-size:12px;color:var(--muted)">辅助说明 / 表头 / 时间戳</span><span class="mono" style="font-size:11px;color:var(--muted)">12px / 400</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="panel-title">等宽数字样本（tabular-nums）</p>
+        <div class="type-list mono" style="font-size:13px">
+          <div class="type-row"><span>ERP 采购单金额</span><b>¥ 12,840.50</b></div>
+          <div class="type-row"><span>小程序阶梯报价（500 套起）</span><b>¥ 18.80 / 套</b></div>
+          <div class="type-row"><span>肆界刀版成品尺寸</span><b>185.0 × 92.5 mm</b></div>
+          <div class="type-row"><span>可用库存 / 待发调货</span><b>1,240 / 085</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><h3>3. 核心组件拼装态（9 类高频组件）</h3><small>跟随当前端主题、控件高度与密度实时切换</small></div>
+    <div id="platform-strip" class="platform-bar"></div>
+    <div class="grid-2">
+      <div class="panel">
+        <p class="panel-title">Button · 交互与状态</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" id="btn-toast">主要操作</button>
+          <button class="btn btn-outline" type="button" id="btn-dialog">打开 Dialog</button>
+          <button class="btn btn-secondary" type="button" id="btn-drawer">打开 Drawer</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮</button>
+          <button class="btn btn-danger" type="button">危险操作</button>
+          <button class="btn btn-primary" type="button" disabled>禁用态</button>
+          <button class="btn btn-outline" type="button" disabled><span class="spinner"></span>提交中</button>
+        </div>
+        <p class="panel-title" style="margin-top:4px">Badge / Tag · 4 类语义状态</p>
+        <div class="btn-row">
+          <span class="badge">默认中性</span><span class="badge ok">已入库</span>
+          <span class="badge warn">库存预警</span><span class="badge err">已超期</span>
+          <span class="badge info">待复核</span>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="panel-title">Input / Select · 表单四态</p>
+        <div class="form-grid">
+          <div class="field-group"><label>常规输入</label><input class="field" value="岩茶天地盖礼盒"></div>
+          <div class="field-group"><label>焦点态（Focus）</label><input class="field is-focus" value="SJ-TEA-2026"></div>
+          <div class="field-group"><label>校验异常（Invalid）</label><input class="field is-invalid" value="-50"><span class="err-hint">数量必须大于 0</span></div>
+          <div class="field-group"><label>下拉与禁用态</label><select class="field" disabled><option>默认主仓（已锁定）</option></select></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <p class="panel-title">Table · 紧凑数据列表</p>
+        <table class="data">
+          <thead><tr><th>SKU 编码</th><th>品名</th><th>状态</th><th class="r">单价</th><th class="r">库存</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">SJ-1042</td><td>武夷岩茶双罐礼盒</td><td><span class="badge ok">充足</span></td><td class="r mono">¥ 24.50</td><td class="r mono">1,280</td></tr>
+            <tr><td class="mono">SJ-1088</td><td>牛皮纸立式泡袋 8g</td><td><span class="badge warn">预警</span></td><td class="r mono">¥ 0.42</td><td class="r mono">320</td></tr>
+            <tr><td class="mono">SJ-1105</td><td>烫金手提礼袋中号</td><td><span class="badge info">在途</span></td><td class="r mono">¥ 3.80</td><td class="r mono">640</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <p class="panel-title">Alert · 语义提示与 Empty / Loading</p>
+        <div class="alert ok"><span>采购入库单已同步至库存台账。</span><b class="mono">OK</b></div>
+        <div class="alert warn"><span>3 个包装 SKU 低于安全库存阈值。</span><b class="mono">WARN</b></div>
+        <div class="alert err"><span>批次号校验失败，请重新核对刀版编号。</span><b class="mono">ERR</b></div>
+        <div class="alert info"><span>已启用单源 Token 校验（SHA256 一致）。</span><b class="mono">INFO</b></div>
+        <div class="grid-2" style="gap:10px">
+          <div class="empty-box"><span>暂无待审核调货单</span><button class="btn btn-outline" type="button" style="height:26px;font-size:12px">新建调货</button></div>
+          <div class="panel" style="padding:10px;gap:8px"><div class="skel" style="width:60%"></div><div class="skel" style="width:92%"></div><div class="skel" style="width:78%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><h3>4. 正反例对照区（后台画布与层次铁律）</h3><small>坚持纯白画布 + 1px 细线 + 留白，杜绝灰底套娃与野色值</small></div>
+    <div class="do-dont">
+      <div class="good-demo">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>正例：纯白画布 + 1px 细线 + 留白分层</b>
+          <span class="badge ok">推荐</span>
+        </div>
+        <div style="font-size:12px;color:#71717a">零多余灰底盒，仅用 1px #e4e4e7 细线与纯黑主按钮建立清晰视觉秩序。</div>
+        <div class="good-row"><span>今日待发订单</span><b class="mono">42 单 · ¥ 36,420.00</b></div>
+        <div class="good-row"><span>主交互按钮</span><span style="background:#18181b;color:#fafafa;padding:4px 10px;border-radius:6px;font-size:12px">确认出库</span></div>
+      </div>
+      <div class="bad-demo">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>反例：灰底套娃盒 + 杂乱阴影 + 滥用野色值</b>
+          <span class="badge err">禁止</span>
+        </div>
+        <div class="bad-nest">
+          <div class="bad-inner">
+            <div><b style="color:#4f46e5">今日待发订单</b><div style="font-size:11px;color:#ec4899">多层灰底嵌套 + 重阴影</div></div>
+            <button class="bad-btn" type="button">立即处理</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="示例确认框">
+  <div class="modal">
+    <b style="color:var(--heading)">确认同步设计基线？</b>
+    <span style="font-size:13px;color:var(--muted)">Dialog 仅使用 1px 细线与轻量浮层阴影，主按钮保持唯一纯黑克制交互。</span>
+    <div class="btn-row" style="justify-content:flex-end">
+      <button class="btn btn-outline" type="button" data-close="modal-overlay">取消</button>
+      <button class="btn btn-primary" type="button" data-close="modal-overlay">确认</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay drawer-overlay" id="drawer-overlay" role="dialog" aria-modal="true" aria-label="示例详情抽屉">
+  <div class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="color:var(--heading)">SKU 规格详情 Drawer</b>
+      <button class="btn btn-ghost" type="button" data-close="drawer-overlay">关闭</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted)">右侧抽屉用于承载长表单或单据详情，遵循当前端色板与 1px 分隔线。</div>
+    <div class="panel"><span class="mono" style="font-size:12px">SJ-1042 · 185.0 × 92.5 mm · 350g 白卡</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status">操作已完成 · 已按当前主题 Token 渲染</div>
+
+<script>
+/* __SJ_TOKENS_START__ */
+window.__SJ_DESIGN_TOKENS__ = {"version":"0.1.0","base":{"$schemaVersion":"1.0","meta":{"name":"bennett-locke-ui-base","layer":"L1","description":"肆计包装三端共享设计底座（中性灰阶、语义状态色、字阶、圆角、间距、边框、焦点环、动效、层级）"},"color":{"neutral":{"0":"#ffffff","50":"#fafafa","100":"#f4f4f5","200":"#e4e4e7","300":"#d4d4d8","400":"#a1a1aa","500":"#71717a","600":"#52525b","700":"#3f3f46","800":"#27272a","900":"#18181b","950":"#09090b"},"semantic":{"success":{"main":"#16a34a","soft":"#dcfce7","border":"#bbf7d0","foreground":"#166534","darkMain":"#22c55e","darkSoft":"#14291d","darkBorder":"#1f4d32","darkForeground":"#86efac"},"warning":{"main":"#d97706","soft":"#fef3c7","border":"#fde68a","foreground":"#92400e","darkMain":"#f59e0b","darkSoft":"#2c2210","darkBorder":"#594119","darkForeground":"#fcd34d"},"danger":{"main":"#dc2626","soft":"#fee2e2","border":"#fecaca","foreground":"#991b1b","darkMain":"#ef4444","darkSoft":"#2e1618","darkBorder":"#5e252a","darkForeground":"#fca5a5"},"info":{"main":"#2563eb","soft":"#dbeafe","border":"#bfdbfe","foreground":"#1e40af","darkMain":"#3b82f6","darkSoft":"#142238","darkBorder":"#213f6e","darkForeground":"#93c5fd"}}},"font":{"family":{"sans":"\"PingFang SC\", \"PingFang TC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","mono":"ui-monospace, \"SFMono-Regular\", \"JetBrains Mono\", Menlo, Monaco, Consolas, \"Liberation Mono\", monospace"},"numericVariant":"tabular-nums","size":{"2xs":"11px","xs":"12px","sm":"13px","md":"14px","lg":"16px","xl":"18px","2xl":"22px","3xl":"28px"},"lineHeight":{"2xs":"16px","xs":"18px","sm":"20px","md":"22px","lg":"24px","xl":"26px","2xl":"30px","3xl":"36px"},"weight":{"regular":"400","medium":"500","semibold":"600","bold":"700"}},"radius":{"none":"0px","xs":"4px","sm":"6px","md":"8px","lg":"10px","xl":"14px","full":"9999px"},"spacing":{"0":"0px","1":"4px","2":"8px","3":"12px","4":"16px","5":"20px","6":"24px","8":"32px","10":"40px","12":"48px"},"border":{"width":"1px","style":"solid"},"focusRing":{"width":"3px","color":"#a1a1aa","shadow":"0 0 0 3px rgba(161, 161, 170, 0.35)"},"motion":{"duration":{"instant":"80ms","fast":"120ms","normal":"150ms","slow":"240ms"},"easing":{"standard":"cubic-bezier(0.2, 0, 0, 1)","ease":"ease"}},"zIndex":{"base":"0","sticky":"10","header":"20","dropdown":"40","popover":"50","drawer":"60","modal":"70","toast":"80","tooltip":"90"}},"themes":{"admin":{"$schemaVersion":"1.0","meta":{"id":"admin","name":"北极星后台","layer":"L2","extends":"../base.json","description":"纯白画布无多余灰底盒、1px 细线层次、纯黑克制交互、32px 紧凑控件与表格密度，100% 兼容既有 --sj-* 变量"},"principles":{"canvas":"纯白画布 #ffffff，禁止整页灰底套白卡的多层嵌套","interaction":"主交互纯黑 #18181b，次级描边 1px #e4e4e7","density":"标准紧凑 32px 控件高度，表格行高 38px，等宽数字对齐"},"cssVars":{"--sj-font-sans":"\"PingFang SC\", \"PingFang TC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","--sj-font-mono":"ui-monospace, \"SFMono-Regular\", \"JetBrains Mono\", Menlo, Monaco, Consolas, \"Liberation Mono\", monospace","--sj-page":"#ffffff","--sj-background":"#ffffff","--sj-surface":"#ffffff","--sj-surface-subtle":"#fafafa","--sj-surface-elevated":"#ffffff","--sj-soft":"#f4f4f5","--sj-muted-bg":"#f4f4f5","--sj-foreground":"#18181b","--sj-heading":"#09090b","--sj-text-secondary":"#52525b","--sj-muted":"#71717a","--sj-text-faint":"#a1a1aa","--sj-border":"#e4e4e7","--sj-border-strong":"#d4d4d8","--sj-input-border":"#d4d4d8","--sj-ring":"#a1a1aa","--sj-focus-ring":"0 0 0 3px rgba(161, 161, 170, 0.35)","--sj-button-primary":"#18181b","--sj-button-primary-hover":"#27272a","--sj-button-primary-foreground":"#fafafa","--sj-success":"#16a34a","--sj-success-soft":"#dcfce7","--sj-success-border":"#bbf7d0","--sj-success-foreground":"#166534","--sj-warning":"#d97706","--sj-warning-soft":"#fef3c7","--sj-warning-border":"#fde68a","--sj-warning-foreground":"#92400e","--sj-danger":"#dc2626","--sj-danger-soft":"#fee2e2","--sj-danger-border":"#fecaca","--sj-danger-foreground":"#991b1b","--sj-info":"#2563eb","--sj-info-soft":"#dbeafe","--sj-info-border":"#bfdbfe","--sj-info-foreground":"#1e40af","--sj-control-height":"32px","--sj-button-height-xs":"24px","--sj-button-height-sm":"28px","--sj-button-height-md":"32px","--sj-button-height-lg":"36px","--sj-button-radius-sm":"8px","--sj-button-radius-md":"10px","--sj-input-height":"36px","--sj-input-radius":"6px","--sj-card-radius":"14px","--sj-card-shadow":"0 0 0 1px rgba(24, 24, 27, 0.1)","--sj-popover-shadow":"0 8px 24px rgba(0, 0, 0, 0.08)","--sj-table-row-height":"38px","--sj-table-header-bg":"#fafafa","--sj-sidebar-width":"256px","--sj-sidebar-width-collapsed":"48px","--sj-sidebar-background":"#fafafa","--sj-sidebar-accent":"#f4f4f5","--sj-sidebar-foreground":"#3f3f46","--sj-sidebar-muted":"#71717a","--sj-sidebar-border":"#e4e4e7","--sj-calendar-cell":"32px","--sj-duration-fast":"120ms","--sj-duration-normal":"150ms","--sj-z-popover":"50","--sj-z-modal":"70","--sj-z-toast":"80"}},"miniprogram":{"$schemaVersion":"1.0","meta":{"id":"miniprogram","name":"小程序","layer":"L2","extends":"../base.json","description":"茶叶礼盒/泡袋展示与下单：纯白极浅画布衬托实物图、纯黑主交互、朱红 #c9352b 仅作价格与促销点缀、触控热区 >= 44px / 88rpx"},"units":{"designWidthRpx":750,"pxToRpxRatio":2},"accentPolicy":{"priceColor":"#c9352b","allowedUsages":["price","promotion-badge","discount-tag"],"forbiddenUsages":["primary-button","nav-active","body-text","card-border"]},"tokens":{"color":{"page":"#fafafa","surface":"#ffffff","surfaceSubtle":"#f4f4f5","foreground":"#18181b","heading":"#09090b","textSecondary":"#52525b","muted":"#71717a","textFaint":"#a1a1aa","border":"#e4e4e7","borderStrong":"#d4d4d8","primary":"#18181b","primaryHover":"#27272a","primaryForeground":"#fafafa","price":"#c9352b","promoSoft":"#fdf2f2","promoBorder":"#f8d4d2","promoForeground":"#c9352b","success":"#16a34a","successSoft":"#dcfce7","successBorder":"#bbf7d0","successForeground":"#166534","warning":"#d97706","warningSoft":"#fef3c7","warningBorder":"#fde68a","warningForeground":"#92400e","danger":"#dc2626","dangerSoft":"#fee2e2","dangerBorder":"#fecaca","dangerForeground":"#991b1b","info":"#2563eb","infoSoft":"#dbeafe","infoBorder":"#bfdbfe","infoForeground":"#1e40af"},"typography":{"fontSans":"\"PingFang SC\", \"PingFang TC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","fontMono":"ui-monospace, \"SFMono-Regular\", \"JetBrains Mono\", Menlo, Monaco, Consolas, \"Liberation Mono\", monospace"},"metricsPx":{"touchTarget":44,"buttonHeight":44,"buttonHeightSm":36,"inputHeight":44,"bottomBarHeight":56,"tabbarHeight":52,"radiusSm":6,"radiusMd":10,"radiusLg":14,"spaceSm":8,"spaceMd":12,"spaceLg":16,"fontXs":12,"fontSm":13,"fontMd":14,"fontLg":16,"fontPrice":20},"metricsRpx":{"touchTarget":88,"buttonHeight":88,"buttonHeightSm":72,"inputHeight":88,"bottomBarHeight":112,"tabbarHeight":104,"radiusSm":12,"radiusMd":20,"radiusLg":28,"spaceSm":16,"spaceMd":24,"spaceLg":32,"fontXs":24,"fontSm":26,"fontMd":28,"fontLg":32,"fontPrice":40}}},"studio":{"$schemaVersion":"1.0","meta":{"id":"studio","name":"肆界工作台","layer":"L2","extends":"../base.json","description":"siji-studio 桌面矢量/3D 刀版工作台：中深灰中性铬框（严禁刺眼纯白大画布）、可控中性画布底色、24~28px 高密度工具栏与检查器、11~12px 参数字号与等宽数值"},"color":{"workbenchBg":"#1e1e21","chromeBg":"#252529","panelBg":"#2a2a2f","panelElevated":"#323238","canvasBg":"#18181b","canvasPresetDark":"#18181b","canvasPresetMid":"#27272a","canvasPresetNeutral":"#3f3f46","inputBg":"#1b1b1f","hoverBg":"#34343b","activeBg":"#3f3f46","border":"#36363d","borderStrong":"#4b4b55","foreground":"#f4f4f5","heading":"#fafafa","textSecondary":"#d4d4d8","muted":"#a1a1aa","textFaint":"#71717a","primary":"#fafafa","primaryHover":"#e4e4e7","primaryForeground":"#09090b","selection":"#3b82f6","selectionSoft":"#1b2b45","dielineCut":"#ef4444","dielineCrease":"#38bdf8","dielineBleed":"#a855f7","success":"#22c55e","successSoft":"#14291d","successBorder":"#1f4d32","successForeground":"#86efac","warning":"#f59e0b","warningSoft":"#2c2210","warningBorder":"#594119","warningForeground":"#fcd34d","danger":"#ef4444","dangerSoft":"#2e1618","dangerBorder":"#5e252a","dangerForeground":"#fca5a5","info":"#3b82f6","infoSoft":"#142238","infoBorder":"#213f6e","infoForeground":"#93c5fd"},"typography":{"fontSans":"\"PingFang SC\", \"PingFang TC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","fontMono":"ui-monospace, \"SFMono-Regular\", \"JetBrains Mono\", Menlo, Monaco, Consolas, \"Liberation Mono\", monospace","numericVariant":"tabular-nums","paramFontSizePx":11,"labelFontSizePx":12,"headingFontSizePx":13,"lineHeightPx":16},"metrics":{"controlHeightMinPx":24,"controlHeightPx":26,"controlHeightMaxPx":28,"toolbarHeightPx":28,"inspectorWidthPx":264,"panelGapPx":1,"paddingSmPx":6,"paddingMdPx":8,"radiusXsPx":4,"radiusSmPx":6,"borderWidthPx":1},"motion":{"fastMs":80,"normalMs":120}}}};
+/* __SJ_TOKENS_END__ */
+(function () {
+  const data = window.__SJ_DESIGN_TOKENS__;
+  if (!data || !data.themes) return;
+  document.getElementById("version-label").textContent = "v" + data.version + " · 单源真相 · 零外部依赖静态预览";
+
+  function hexToRgb(hex) {
+    const h = String(hex || "").replace("#", "").trim();
+    if (h.length !== 6) return null;
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function lum(rgb) {
+    return rgb.map(v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); })
+      .reduce((a, b, i) => a + b * [0.2126, 0.7152, 0.0722][i], 0);
+  }
+  function ratio(fg, bg) {
+    const a = hexToRgb(fg), b = hexToRgb(bg);
+    if (!a || !b) return 0;
+    const l1 = lum(a), l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function themeView(id) {
+    if (id === "admin") {
+      const v = data.themes.admin.cssVars;
+      return {
+        meta: data.themes.admin.meta,
+        pills: ["纯白画布 #ffffff", "主交互 #18181b", "紧凑控件 32px", "100% 兼容 --sj-*"],
+        note: "北极星后台硬性口径：纯白画布 + 1px 细线 + 留白，严禁整页灰底套娃盒；语义色仅表达状态。",
+        vars: {
+          "--bg-page": v["--sj-page"], "--bg-surface": v["--sj-surface"], "--bg-subtle": v["--sj-surface-subtle"],
+          "--bg-soft": v["--sj-soft"], "--fg": v["--sj-foreground"], "--heading": v["--sj-heading"],
+          "--text-2": v["--sj-text-secondary"], "--muted": v["--sj-muted"], "--border": v["--sj-border"],
+          "--border-strong": v["--sj-border-strong"], "--primary": v["--sj-button-primary"],
+          "--primary-hover": v["--sj-button-primary-hover"], "--primary-fg": v["--sj-button-primary-foreground"],
+          "--ok": v["--sj-success"], "--ok-bg": v["--sj-success-soft"], "--ok-bd": v["--sj-success-border"], "--ok-fg": v["--sj-success-foreground"],
+          "--warn": v["--sj-warning"], "--warn-bg": v["--sj-warning-soft"], "--warn-bd": v["--sj-warning-border"], "--warn-fg": v["--sj-warning-foreground"],
+          "--err": v["--sj-danger"], "--err-bg": v["--sj-danger-soft"], "--err-bd": v["--sj-danger-border"], "--err-fg": v["--sj-danger-foreground"],
+          "--info": v["--sj-info"], "--info-bg": v["--sj-info-soft"], "--info-bd": v["--sj-info-border"], "--info-fg": v["--sj-info-foreground"],
+          "--ctl-h": v["--sj-control-height"], "--ctl-fs": "13px", "--body-fs": "14px", "--radius": "8px", "--radius-sm": "6px"
+        },
+        swatches: [
+          ["纯白画布", "--sj-page", v["--sj-page"]], ["浅表面", "--sj-surface-subtle", v["--sj-surface-subtle"]],
+          ["细线边框", "--sj-border", v["--sj-border"]], ["正文前景", "--sj-foreground", v["--sj-foreground"]],
+          ["纯黑主交互", "--sj-button-primary", v["--sj-button-primary"]], ["次要文字", "--sj-muted", v["--sj-muted"]],
+          ["成功", "--sj-success", v["--sj-success"]], ["预警", "--sj-warning", v["--sj-warning"]],
+          ["危险", "--sj-danger", v["--sj-danger"]], ["信息", "--sj-info", v["--sj-info"]]
+        ],
+        contrasts: [
+          ["正文 / 画布", v["--sj-foreground"], v["--sj-page"]],
+          ["次要文 / 画布", v["--sj-muted"], v["--sj-page"]],
+          ["主按钮字 / 底", v["--sj-button-primary-foreground"], v["--sj-button-primary"]],
+          ["危险字 / 浅底", v["--sj-danger-foreground"], v["--sj-danger-soft"]]
+        ],
+        stripHtml: '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:12px;color:var(--muted)">后台紧凑筛选条（32px 控件高度 · 1px 细线）</span><div class="btn-row"><input class="field" style="width:180px" value="按 SKU / 客户检索"><button class="btn btn-primary" type="button">筛选</button><button class="btn btn-outline" type="button">导出 CSV</button></div></div>'
+      };
+    }
+    if (id === "miniprogram") {
+      const c = data.themes.miniprogram.tokens.color;
+      const px = data.themes.miniprogram.tokens.metricsPx;
+      const rpx = data.themes.miniprogram.tokens.metricsRpx;
+      return {
+        meta: data.themes.miniprogram.meta,
+        pills: ["极浅画布衬实物", "纯黑主交互 #18181b", "朱红 #c9352b 仅价格促销", "热区 " + px.touchTarget + "px / " + rpx.touchTarget + "rpx"],
+        note: "小程序铁律：朱红 #c9352b 仅用于商品价格与促销角标，严禁染到主按钮、导航激活态或正文；触控热区 ≥ 44px（88rpx）。",
+        vars: {
+          "--bg-page": c.page, "--bg-surface": c.surface, "--bg-subtle": c.surfaceSubtle, "--bg-soft": c.surfaceSubtle,
+          "--fg": c.foreground, "--heading": c.heading, "--text-2": c.textSecondary, "--muted": c.muted,
+          "--border": c.border, "--border-strong": c.borderStrong, "--primary": c.primary, "--primary-hover": c.primaryHover,
+          "--primary-fg": c.primaryForeground, "--accent-price": c.price,
+          "--ok": c.success, "--ok-bg": c.successSoft, "--ok-bd": c.successBorder, "--ok-fg": c.successForeground,
+          "--warn": c.warning, "--warn-bg": c.warningSoft, "--warn-bd": c.warningBorder, "--warn-fg": c.warningForeground,
+          "--err": c.danger, "--err-bg": c.dangerSoft, "--err-bd": c.dangerBorder, "--err-fg": c.dangerForeground,
+          "--info": c.info, "--info-bg": c.infoSoft, "--info-bd": c.infoBorder, "--info-fg": c.infoForeground,
+          "--ctl-h": px.buttonHeight + "px", "--ctl-fs": px.fontMd + "px", "--body-fs": px.fontMd + "px", "--radius": "10px", "--radius-sm": "8px"
+        },
+        swatches: [
+          ["页面底", "$sj-page", c.page], ["商品卡白底", "$sj-surface", c.surface],
+          ["边框", "$sj-border", c.border], ["纯黑主按钮", "$sj-primary", c.primary],
+          ["价格朱红（限价/促）", "$sj-price", c.price], ["促销浅底", "$sj-promo-soft", c.promoSoft],
+          ["成功", "$sj-success", c.success], ["预警", "$sj-warning", c.warning],
+          ["危险", "$sj-danger", c.danger], ["信息", "$sj-info", c.info]
+        ],
+        contrasts: [
+          ["正文 / 白卡", c.foreground, c.surface],
+          ["朱红价 / 白卡", c.price, c.surface],
+          ["主按钮字 / 底", c.primaryForeground, c.primary],
+          ["促销字 / 浅底", c.promoForeground, c.promoSoft]
+        ],
+        stripHtml: '<div class="mp-bar"><div><div style="font-size:12px;color:var(--muted)">武夷岩茶双罐礼盒 · 44px / 88rpx 触控底栏示例</div><div style="display:flex;align-items:baseline;gap:8px"><span class="mp-price mono">¥ 18.80</span><span class="mp-promo">满 500 套立减</span></div></div><div class="btn-row"><button class="btn btn-outline" type="button">加入采购车</button><button class="btn btn-primary" type="button">立即下单</button></div></div>'
+      };
+    }
+    const c = data.themes.studio.color;
+    const m = data.themes.studio.metrics;
+    const t = data.themes.studio.typography;
+    return {
+      meta: data.themes.studio.meta,
+      pills: ["中深灰铬框 #1e1e21", "禁纯白大画布", "紧凑控件 " + m.controlHeightPx + "px", "参数字号 " + t.paramFontSizePx + "px"],
+      note: "肆界工作台口径：中深灰中性工作台铬框保护 3D/刀版色准，画布支持三档中性灰切换，高密度检查器 24~28px。",
+      vars: {
+        "--bg-page": c.workbenchBg, "--bg-surface": c.panelBg, "--bg-subtle": c.chromeBg, "--bg-soft": c.hoverBg,
+        "--fg": c.foreground, "--heading": c.heading, "--text-2": c.textSecondary, "--muted": c.muted,
+        "--border": c.border, "--border-strong": c.borderStrong, "--primary": c.primary, "--primary-hover": c.primaryHover,
+        "--primary-fg": c.primaryForeground,
+        "--ok": c.success, "--ok-bg": c.successSoft, "--ok-bd": c.successBorder, "--ok-fg": c.successForeground,
+        "--warn": c.warning, "--warn-bg": c.warningSoft, "--warn-bd": c.warningBorder, "--warn-fg": c.warningForeground,
+        "--err": c.danger, "--err-bg": c.dangerSoft, "--err-bd": c.dangerBorder, "--err-fg": c.dangerForeground,
+        "--info": c.info, "--info-bg": c.infoSoft, "--info-bd": c.infoBorder, "--info-fg": c.infoForeground,
+        "--ctl-h": m.controlHeightPx + "px", "--ctl-fs": t.labelFontSizePx + "px", "--body-fs": "13px", "--radius": "6px", "--radius-sm": "4px"
+      },
+      swatches: [
+        ["工作台底", "workbench_bg", c.workbenchBg], ["铬框底", "chrome_bg", c.chromeBg],
+        ["面板底", "panel_bg", c.panelBg], ["画布默认", "canvas_bg", c.canvasBg],
+        ["边框", "border", c.border], ["选中高亮", "selection", c.selection],
+        ["裁切刀线", "dieline_cut", c.dielineCut], ["压痕线", "dieline_crease", c.dielineCrease],
+        ["出血线", "dieline_bleed", c.dielineBleed], ["成功", "success", c.success]
+      ],
+      contrasts: [
+        ["正文 / 面板", c.foreground, c.panelBg],
+        ["次要文 / 面板", c.muted, c.panelBg],
+        ["主按钮字 / 底", c.primaryForeground, c.primary],
+        ["成功字 / 暗底", c.successForeground, c.successSoft]
+      ],
+      stripHtml: '<div style="display:grid;gap:8px"><div style="font-size:11px;color:var(--muted)">肆界 26px 紧凑参数检查器（11~12px 等宽数值 · 刀版语义色）</div><div class="studio-inspector mono"><div class="studio-cell"><span>宽 W</span><b>185.0 mm</b></div><div class="studio-cell"><span>高 H</span><b>92.5 mm</b></div><div class="studio-cell"><span>深 D</span><b>48.0 mm</b></div><div class="studio-cell"><span>纸厚</span><b>0.45 mm</b></div></div></div>'
+    };
+  }
+
+  function applyTheme(id) {
+    const view = themeView(id);
+    const root = document.documentElement;
+    Object.entries(view.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+    document.querySelectorAll(".switcher button").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.theme === id));
+    });
+    document.getElementById("theme-title").textContent = view.meta.name;
+    document.getElementById("theme-desc").textContent = view.meta.description;
+    document.getElementById("theme-note").textContent = view.note;
+    document.getElementById("theme-pills").innerHTML = view.pills.map(p => '<span class="pill">' + p + '</span>').join("");
+    document.getElementById("swatch-grid").innerHTML = view.swatches.map(([label, key, hex]) =>
+      '<div class="swatch"><div class="swatch-color" style="background:' + hex + '"></div>' +
+      '<div class="swatch-info"><b>' + label + '</b><span class="mono">' + key + ' · ' + hex + '</span></div></div>'
+    ).join("");
+    document.getElementById("contrast-row").innerHTML = view.contrasts.map(([label, fg, bg]) => {
+      const r = ratio(fg, bg);
+      const level = r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA Large" : "Low";
+      return '<div class="contrast-card" style="background:' + bg + ';color:' + fg + '">' +
+        '<span class="contrast-sample">' + label + '</span>' +
+        '<span class="contrast-meta mono">' + r.toFixed(2) + ':1 · ' + level + '</span></div>';
+    }).join("");
+    document.getElementById("platform-strip").innerHTML = view.stripHtml;
+  }
+
+  document.querySelectorAll(".switcher button").forEach(btn => {
+    btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+  });
+  document.getElementById("btn-dialog").addEventListener("click", () => document.getElementById("modal-overlay").classList.add("open"));
+  document.getElementById("btn-drawer").addEventListener("click", () => document.getElementById("drawer-overlay").classList.add("open"));
+  document.querySelectorAll("[data-close]").forEach(btn => {
+    btn.addEventListener("click", () => document.getElementById(btn.dataset.close).classList.remove("open"));
+  });
+  let toastTimer = null;
+  document.getElementById("btn-toast").addEventListener("click", () => {
+    const el = document.getElementById("toast");
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+  });
+  applyTheme("admin");
+})();
+</script>
+</body>
 </html>

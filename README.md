@@ -1,115 +1,39 @@
 # Bennett Locke UI
 
-[中文说明](#中文说明) | [English](#english)
+肆计包装三端（北极星后台 / 小程序 / 肆界工作台）的极简单源真相设计基线仓。
 
-## 中文说明
+- 仓库：[BennettLocke/bennett-locke-ui](https://github.com/BennettLocke/bennett-locke-ui)
+- 包名：`@bennett-locke/polaris-ui`
+- 旧版归档：`archive-v0.1` tag
 
-Bennett Locke UI 是 Polaris AI Agent 的组件库仓库，维护后台、uni-app 小程序和静态预览之间共用的视觉与交互基础。
-
-仓库地址：
-
-- [BennettLocke/bennett-locke-ui](https://github.com/BennettLocke/bennett-locke-ui)
-- npm 包名：`@bennett-locke/polaris-ui`
-- 当前版本：`0.1.0`
-
-### 内容
+## 目录结构
 
 ```text
-css-components/          CSS / HTML 组件本体
-uni-app-components/      uni-app 组件本体
-preview/                 静态预览入口和组件验收页面
-tests/                   Node 测试
+tokens/
+  base.json                  L1 公共底座（中性灰阶、语义色、字阶、圆角、间距、动效、层级）
+  themes/admin.json          L2 北极星后台特化（纯白画布、1px 细线、32px 紧凑密度）
+  themes/miniprogram.json    L2 小程序特化（白底衬实物、#c9352b 仅价格促销、>=44px/88rpx 热区）
+  themes/studio.json         L2 肆界工作台特化（中深灰中性铬框、24~28px 高密度检查器）
+scripts/build-tokens.mjs     零依赖构建脚本（同步生成 dist/* 与 preview/index.html 内嵌数据）
+dist/                        确定性构建产物（admin.tokens.css / miniprogram.tokens.scss / studio.tokens.json / tokens.manifest.json）
+preview/index.html           单文件零外部依赖静态预览页（支持 file:// 直开）
+tests/                       Node 原生自动化校验（node:test）
+UI_SPEC.md                   一页纸设计规范（<=150 行）
 ```
 
-### 组件类型
-
-- 基础组件：按钮、输入框、标签、复选框、分隔线、骨架屏。
-- 反馈组件：警报、警报对话框、徽章。
-- 数据展示：头像、卡片、轮播、日历、图表、数据表格。
-- 浮层与选择：对话框、抽屉、下拉菜单、上下文菜单、日期选择器、命令面板。
-- 业务组件：商品图库、商品参数、分类商品卡、订单卡片、订单页、底部操作栏、底部导航。
-- 页面模板：登录页、我的页、搜索页、订单页、设置页。
-
-### 本地预览
+## 常用命令
 
 ```bash
-python -m http.server 5188 --bind 127.0.0.1
+npm run build      # 从 tokens/*.json 生成 dist/* 并同步 preview/index.html
+npm test           # 运行完整基线、兼容性与产物 SHA256 校验
+npm run pack:dry   # 校验 npm 打包清单
 ```
 
-然后打开：
+## 预览与消费
 
-```text
-http://127.0.0.1:5188/preview/index.html
-```
+- **静态预览**：直接双击或用浏览器打开 `preview/index.html`（零外部网络请求，零 CORS 报错），顶部可实时切换三端主题。
+- **北极星后台**：引入 `dist/admin.tokens.css`（100% 向后兼容既有 `--sj-*` 变量）。
+- **小程序**：引入 `dist/miniprogram.tokens.scss`（提供 `$sj-*` SCSS 变量与 `page { --sj-* }`，清晰区分 `px` / `rpx`）。
+- **肆界工作台（Rust）**：直接反序列化 `dist/studio.tokens.json`。
 
-### 测试
-
-```bash
-npm test
-```
-
-### 打包检查
-
-```bash
-npm run pack:dry
-```
-
-当前包会包含：
-
-- `css-components/`
-- `uni-app-components/`
-- `preview/`
-- `README.md`
-- `CHANGELOG.md`
-
-### 发布
-
-这个仓库可以作为 npm 包发布，但当前只完成可打包基础。正式发布到 npm 前，需要配置 npm 账号和 automation token。
-
-更新版本时：
-
-```bash
-npm version patch --no-git-tag-version
-npm test
-npm run pack:dry
-git add package.json CHANGELOG.md
-git commit -m "Release component library version"
-git tag -a v0.1.0 -m "v0.1.0"
-git push origin main
-git push origin v0.1.0
-```
-
-## English
-
-Bennett Locke UI is the component-library repository for Polaris AI Agent. It keeps shared visual and interaction foundations aligned across the admin console, uni-app mini program, and static preview pages.
-
-- Repository: [BennettLocke/bennett-locke-ui](https://github.com/BennettLocke/bennett-locke-ui)
-- npm package: `@bennett-locke/polaris-ui`
-- Current version: `0.1.0`
-
-### Contents
-
-```text
-css-components/          CSS / HTML component implementations
-uni-app-components/      uni-app component implementations
-preview/                 Static preview and acceptance pages
-tests/                   Node tests
-```
-
-### Commands
-
-```bash
-npm test
-npm run pack:dry
-python -m http.server 5188 --bind 127.0.0.1
-```
-
-Preview entry:
-
-```text
-http://127.0.0.1:5188/preview/index.html
-```
-
-### Package Notes
-
-The package is ready for `npm pack`. Publishing to npm should be enabled only after an npm account and automation token are configured.
+详细红线与组件状态口径见 [UI_SPEC.md](./UI_SPEC.md)。
